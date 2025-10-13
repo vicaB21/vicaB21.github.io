@@ -1,236 +1,743 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Портфолио Виктории Ковалевой</title>
-<style>
-  /* Общие стили */
-  body, html {
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', sans-serif;
-    color: #fff;
-    overflow-x: hidden;
-    background: #0d0d0d;
-    position: relative;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Портфолио Виктории Ковалёвой</title>
+  <style>
+    /* === ГЛОБАЛЬНЫЕ СТИЛИ === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
 
-  canvas#smokeCanvas {
-    position: fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    z-index: -1;
-  }
+    body {
+      background: #f9f5f8;
+      color: #333;
+      transition: background 0.5s ease;
+      overflow-x: hidden;
+    }
 
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 60px 20px;
-  }
+    .horror-mode {
+      background: #000;
+      color: #ccc;
+    }
 
-  h1 {
-    font-size: 3em;
-    text-align: center;
-    color: #00ffff;
-    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
-  }
+    .horror-mode .section-title,
+    .horror-mode .project-card:hover .card-bg {
+      filter: brightness(0.6) contrast(1.2);
+    }
 
-  p {
-    line-height: 1.6;
-    margin-bottom: 20px;
-  }
+    .horror-mode .logo {
+      filter: drop-shadow(0 0 5px #ff0000) !important;
+    }
 
-  /* Проекты */
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
-    gap: 20px;
-    margin-top: 40px;
-  }
+    .horror-mode .visit-btn {
+      border-color: #ff0000;
+      color: #ff0000;
+    }
 
-  .project-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: transform 0.3s;
-  }
+    .horror-mode .visit-btn:hover {
+      background: #ff0000;
+      color: #000;
+    }
 
-  .project-card img {
-    width: 100%;
-    display: block;
-    transition: transform 0.3s;
-    border-radius: 15px;
-  }
+    /* === НАЧАЛЬНЫЙ ЭКРАН === */
+    .landing {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e0b6f1, #f8c6d0);
+      text-align: center;
+      padding: 2rem;
+    }
 
-  .project-card:hover img {
-    transform: scale(1.05);
-  }
+    .landing h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #333;
+    }
 
-  .project-card::after {
-    content: attr(data-name);
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 10px;
-    background: rgba(0,0,0,0.6);
-    color: #00ffff;
-    font-weight: bold;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
+    .landing-button {
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      background: transparent;
+      border: 2px solid #333;
+      color: #333;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
 
-  .project-card:hover::after {
-    opacity: 1;
-  }
+    .landing-button:hover {
+      background: #333;
+      color: white;
+      transform: scale(1.05);
+    }
 
-  /* Контакты */
-  .contact-btn {
-    display: block;
-    margin: 50px auto;
-    padding: 15px 30px;
-    font-size: 1.2em;
-    background: #00ffff;
-    color: #0d0d0d;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    text-shadow: none;
-    transition: all 0.3s;
-  }
+    /* === ОСНОВНОЙ КОНТЕНТ === */
+    .main-content {
+      display: none;
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
 
-  .contact-btn:hover {
-    box-shadow: 0 0 20px #00ffff;
-  }
+    .main-content.visible {
+      display: block;
+    }
 
-  .contact-info {
-    display: none;
-    text-align: center;
-    margin-top: 20px;
-    padding: 20px;
-    border-radius: 15px;
-    background: rgba(0,255,255,0.1);
-    animation: fadeIn 1s forwards;
-  }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
 
-  @keyframes fadeIn {
-    from {opacity:0; transform: translateY(-20px);}
-    to {opacity:1; transform: translateY(0);}
-  }
-</style>
+    .header h1 {
+      font-size: 2.5rem;
+      color: #333;
+    }
+
+    .profile-section {
+      display: flex;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .info-box {
+      flex: 1;
+      min-width: 250px;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .info-box h2 {
+      margin-bottom: 1rem;
+      color: #6a5acd;
+    }
+
+    .info-box p {
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+
+    .photo-box {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-circle {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #e0b6f1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80') center/cover;
+    }
+
+    /* === ОБРАЗОВАНИЕ === */
+    .education {
+      margin: 3rem 0;
+    }
+
+    .education h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #6a5acd;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: #e0b6f1;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+      animation: drawLine 2s ease-out;
+    }
+
+    @keyframes drawLine {
+      from { height: 0; }
+      to { height: 100%; }
+    }
+
+    .timeline-item {
+      padding: 1rem 2rem;
+      position: relative;
+      width: 50%;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 0;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 50%;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #6a5acd;
+      border-radius: 50%;
+      top: 15px;
+      right: -10px;
+      z-index: 1;
+    }
+
+    .timeline-item:nth-child(odd)::after {
+      left: -10px;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .timeline-item p {
+      color: #555;
+    }
+
+    /* === ДОСТИЖЕНИЯ === */
+    .achievements {
+      margin: 3rem 0;
+    }
+
+    .achievements h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #6a5acd;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .badge {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .badge:hover {
+      transform: scale(1.1);
+    }
+
+    .badge img {
+      max-width: 80%;
+      max-height: 80%;
+      filter: drop-shadow(0 0 2px rgba(0,0,0,0.2));
+    }
+
+    /* === ПРОЕКТЫ === */
+    .projects-section {
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .projects-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .projects-section p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      position: relative;
+      display: block;
+      height: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .card-bg {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: filter 0.3s ease;
+    }
+
+    .project-card:hover .card-bg {
+      filter: brightness(0.8);
+    }
+
+    .card-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      color: white;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-card:hover .card-content {
+      opacity: 1;
+    }
+
+    .logo {
+      max-width: 180px;
+      max-height: 80px;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
+    }
+
+    .visit-btn {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .visit-btn:hover {
+      background: white;
+      color: #333;
+      transform: scale(1.05);
+    }
+
+    /* === КОНТАКТЫ === */
+    .contacts {
+      margin: 3rem 0;
+      text-align: center;
+    }
+
+    .contacts h2 {
+      margin-bottom: 1rem;
+      color: #6a5acd;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .contact-item a {
+      color: #6a5acd;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-item a:hover {
+      color: #4b0082;
+      text-decoration: underline;
+    }
+
+    /* === ХОРРОР РЕЖИМ === */
+    .horror-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 0.5rem 1rem;
+      background: #333;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .horror-toggle:hover {
+      background: #ff0000;
+    }
+
+    .horror-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(5px);
+      display: none;
+      z-index: 999;
+    }
+
+    .horror-silhouette {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 150px;
+      height: 200px;
+      background: url('https://i.imgur.com/7VXkZlJ.png') no-repeat center/contain;
+      opacity: 0.8;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      50% { transform: translate(-50%, -50%) rotate(5deg); }
+      100% { transform: translate(-50%, -50%) rotate(0deg); }
+    }
+
+    /* === АНИМАЦИИ === */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .zoom-in {
+      animation: zoomIn 0.8s ease-out;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* === МОБИЛЬНАЯ АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+      .profile-section {
+        flex-direction: column;
+      }
+
+      .photo-box {
+        margin-top: 2rem;
+      }
+
+      .timeline::before {
+        left: 30px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        left: 0;
+        margin-left: 0;
+      }
+
+      .timeline-item::after {
+        left: 20px;
+        right: auto;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<canvas id="smokeCanvas"></canvas>
-
-<div class="container">
-  <h1>Виктория Ковалева</h1>
-  
-  <div class="about">
-    <p><strong>Дата рождения:<strong></p>
-    <p>25.01.2008 — 17 лет<p>
-    <p><strong>Место жительства:</strong></p>
-    <p>Санкт-Петербург.</p>
-    <p><strong>Обучение:</strong></p>
-    <p>2014-2021 Физико-математический лицей №366 http://fml366.spb.ru/</p>
-    <p>2021-2025 Президентский Физико-математический лицей №239 https://239.ru/</p>
-    <p>2025-2029 НИУ ВШЭ Санкт-Петербург, Школа информатики, физики и технологий.</p>
-    <p>Направление: Программирование и инжиниринг компьютерных игр.</p>
-    <p><strong>Планы на будущее</strong></p>
-    <p>Развитие в Frontend и Backend</p>
-    <p>Разработка сайтов</p>
-    <p>Создание собственных игр в жанре детектив и хоррор</p>
-    <p><strong>Достижения</strong></p>
-    <p>Принимала участие в проектах Minecraft и Roblox.</p>
-    <p>Победитель всероссийских олимпиад школьников</p>
-    <p>Участник множества проектов в IT-сфере</p>
-    <p></p>
+  <!-- НАЧАЛЬНЫЙ ЭКРАН -->
+  <div class="landing" id="landing">
+    <div>
+      <h1>Виктория Ковалёва</h1>
+      <p>Портфолио начинающего разработчика</p>
+      <button class="landing-button" id="goToPortfolio">GO TO MY PORTFOLIO</button>
+    </div>
   </div>
 
-  <h2>Проекты</h2>
-  <div class="projects">
-    <a href="https://burkettandco.ca/" class="project-card" target="_blank" data-name="Burkett & Co">
-      <img src="https://via.placeholder.com/400x250?text=Burkett" alt="Burkett & Co">
-    </a>
-    <a href="https://www.chronicled.com/" class="project-card" target="_blank" data-name="Chronicled">
-      <img src="https://via.placeholder.com/400x250?text=Chronicled" alt="Chronicled">
-    </a>
-    <a href="https://www.glcsolutions.ca/" class="project-card" target="_blank" data-name="GLC Solutions">
-      <img src="https://via.placeholder.com/400x250?text=GLC+Solutions" alt="GLC Solutions">
-    </a>
-    <a href="https://www.wedler.com/" class="project-card" target="_blank" data-name="Wedler">
-      <img src="https://via.placeholder.com/400x250?text=Wedler" alt="Wedler">
-    </a>
-    <a href="https://coupalcranes.com/" class="project-card" target="_blank" data-name="Coupal Cranes">
-      <img src="https://via.placeholder.com/400x250?text=Coupal+Cranes" alt="Coupal Cranes">
-    </a>
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <div class="main-content" id="mainContent">
+
+    <!-- ХОРРОР ТОГГЛ -->
+    <div class="horror-toggle" id="toggleHorror">Активировать хоррор</div>
+
+    <!-- ЗАГОЛОВОК -->
+    <div class="header">
+      <h1>Портфолио</h1>
+    </div>
+
+    <!-- ПРОФИЛЬ -->
+    <div class="profile-section">
+      <div class="info-box">
+        <h2>Личная информация</h2>
+        <p><strong>Имя:</strong> Ковалёва Виктория Олеговна</p>
+        <p><strong>Дата рождения:</strong> 25.01.2008 (17 лет)</p>
+        <p><strong>Город:</strong> Санкт-Петербург</p>
+        <p><strong>Цели:</strong></p>
+        <ul style="padding-left: 1.5rem; line-height: 1.6;">
+          <li>Стать full-stack разработчиком</li>
+          <li>Создавать собственные сайты и игры</li>
+          <li>Разрабатывать детективные и хоррор-игры</li>
+        </ul>
+      </div>
+      <div class="photo-box">
+        <div class="photo-circle"></div>
+      </div>
+    </div>
+
+    <!-- ОБРАЗОВАНИЕ -->
+    <div class="education">
+      <h2>Образование</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>2025–2029</h3>
+          <p>НИУ ВШЭ, Санкт-Петербург<br>Школа информатики, физики и технологий<br>Направление: Программирование и инжиниринг компьютерных игр</p>
+        </div>
+        <div class="timeline-item">
+          <h3>2021–2025</h3>
+          <p>Президентский ФМЛ №239<br>Углублённое изучение математики и информатики</p>
+        </div>
+        <div class="timeline-item">
+          <h3>2014–2021</h3>
+          <p>Физико-математический лицей №366</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ДОСТИЖЕНИЯ -->
+    <div class="achievements">
+      <h2>Достижения</h2>
+      <div class="badges">
+        <div class="badge">
+          <img src="https://cdn-icons-png.flaticon.com/512/1057/1057464.png" alt="Olympiad">
+        </div>
+        <div class="badge">
+          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972195.png" alt="Minecraft">
+        </div>
+        <div class="badge">
+          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972197.png" alt="Roblox">
+        </div>
+        <div class="badge">
+          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972196.png" alt="PUBG">
+        </div>
+      </div>
+    </div>
+
+    <!-- ПРОЕКТЫ -->
+    <div class="projects-section">
+      <h2>My Recent Work</h2>
+      <p>Here are a few past design projects I've worked on. Want to see more? <a href="mailto:vikolekovaleva@edu.hse.ru">Email me.</a></p>
+      <div class="projects-grid">
+        <!-- Карточка 1: WF Design + Build -->
+        <a href="https://wfdesignbuild.com/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://wfdesignbuild.com/wp-content/uploads/2024/04/DJI_0013-belowhero-afterfullservicecivilengineering-3-1.jpg') center/cover;"></div>
+          <div class="card-content">
+            <img src="https://wfdesignbuild.com/wp-content/uploads/2024/04/wf-design-build-logo.png" alt="WF Design + Build" class="logo">
+            <button class="visit-btn">Visit Website →</button>
+          </div>
+        </a>
+
+        <!-- Карточка 2: GLC Solutions -->
+        <a href="https://www.glcsolutions.ca/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://www.glcsolutions.ca/wp-content/uploads/2024/04/glcsolutions-bg.jpg') center/cover;"></div>
+          <div class="card-content">
+            <img src="https://www.glcsolutions.ca/wp-content/uploads/2024/04/glc-solutions-logo.png" alt="GLC Solutions" class="logo">
+            <button class="visit-btn">Visit Website →</button>
+          </div>
+        </a>
+
+        <!-- Карточка 3: Chronicled -->
+        <a href="https://www.chronicled.com/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://cdn.prod.website-files.com/5e387f889619c7f925b2ed39/67124764cbc0d0bc71c63744_fi-ss-arrow-small-right%201.svg') center/cover;"></div>
+          <div class="card-content">
+            <img src="https://cdn.prod.website-files.com/5e387f889619c7f925b2ed39/64a96184d558b9f040fb7de9_ray.jpeg" alt="Chronicled" class="logo">
+            <button class="visit-btn">Visit Website →</button>
+          </div>
+        </a>
+
+        <!-- Карточка 4: Coupal Cranes -->
+        <a href="https://coupalcranes.com/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://coupalcranes.com/images/coupal-bg.jpg') center/cover;"></div>
+          <div class="card-content">
+            <img src="https://coupalcranes.com/images/coupal-logo.png" alt="Coupal Cranes" class="logo">
+            <button class="visit-btn">Visit Website →</button>
+          </div>
+        </a>
+
+        <!-- Карточка 5: Wedler Engineering -->
+        <a href="https://www.wedler.com/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://www.wedler.com/wp-content/uploads/2024/04/DJI_0013-belowhero-afterfullservicecivilengineering-3-1.jpg') center/cover;"></div>
+          <div class="card-content">
+            <img src="https://www.wedler.com/wp-content/uploads/2024/04/wedler-logo.png" alt="Wedler Engineering" class="logo">
+            <button class="visit-btn">Visit Website →</button>
+          </div>
+        </a>
+
+        <!-- Карточка 6: Burkett & Co -->
+        <a href="https://burkettandco.ca/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://burkettandco.ca/images/burkett-bg.jpg') center/cover;"></div>
+          <div class="card-content">
+            <img src="https://burkettandco.ca/images/burkett-logo.png" alt="Burkett & Co" class="logo">
+            <button class="visit-btn">Visit Website →</button>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- КОНТАКТЫ -->
+    <div class="contacts">
+      <h2>Связаться со мной</h2>
+      <div class="contact-list">
+        <div class="contact-item">
+          <span>📱</span>
+          <span>+7 (931) 361-31-31</span>
+        </div>
+        <div class="contact-item">
+          <span>✉️</span>
+          <a href="mailto:vikolekovaleva@edu.hse.ru">vikolekovaleva@edu.hse.ru</a>
+        </div>
+        <div class="contact-item">
+          <span>💬</span>
+          <a href="https://t.me/kov_vo">Telegram</a>
+        </div>
+        <div class="contact-item">
+          <span>🌐</span>
+          <a href="https://vk.com/kov_vo">VK</a>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <button class="contact-btn">Связаться со мной</button>
-  <div class="contact-info">
-    <p>Телефон: 89313613131</p>
-    <p>Почта: <a href="mailto:vikolekovaleva@edu.hse.ru">vikolekovaleva@edu.hse.ru</a></p>
-    <p>Telegram: <a href="https://t.me/kov_vo" target="_blank">kov_vo</a></p>
-    <p>VK: <a href="https://vk.com/kov_vo" target="_blank">kov_vo</a></p>
+  <!-- ХОРРОР ОВЕРЛЕЙ -->
+  <div class="horror-overlay" id="horrorOverlay">
+    <div class="horror-silhouette"></div>
   </div>
-</div>
 
-<script>
-  // Контакты
-  const btn = document.querySelector('.contact-btn');
-  const info = document.querySelector('.contact-info');
-  btn.addEventListener('click', () => {
-    info.style.display = info.style.display === 'block' ? 'none' : 'block';
-  });
+  <script>
+    // ==== ИНИЦИАЛИЗАЦИЯ ====
+    const landing = document.getElementById('landing');
+    const mainContent = document.getElementById('mainContent');
+    const goToPortfolioBtn = document.getElementById('goToPortfolio');
+    const toggleHorrorBtn = document.getElementById('toggleHorror');
+    const horrorOverlay = document.getElementById('horrorOverlay');
+    const body = document.body;
 
-  // Дым на фоне
-  const canvas = document.getElementById('smokeCanvas');
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+    // ==== ПЕРЕХОД НА ПОРТФОЛИО ====
+    goToPortfolioBtn.addEventListener('click', () => {
+      landing.style.display = 'none';
+      mainContent.classList.add('visible', 'zoom-in');
+      
+      // Анимация для timeline
+      const timelineItems = document.querySelectorAll('.timeline-item');
+      timelineItems.forEach((item, index) => {
+        item.style.animationDelay = `${index * 0.1}s`;
+      });
+    });
 
-  class Smoke {
-    constructor() {
-      this.reset();
-    }
-    reset() {
-      this.x = Math.random() * canvas.width;
-      this.y = canvas.height + Math.random() * 200;
-      this.size = 20 + Math.random() * 40;
-      this.speed = 0.2 + Math.random() * 0.5;
-      this.alpha = 0.05 + Math.random() * 0.05;
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
-      ctx.fillStyle = `rgba(255,255,255,${this.alpha})`;
-      ctx.fill();
-      this.y -= this.speed;
-      this.x += Math.sin(Date.now()/1000)*0.3;
-      if (this.y < -50) this.reset();
-    }
-  }
+    // ==== ХОРРОР РЕЖИМ ====
+    let isHorrorActive = false;
 
-  const smokes = [];
-  for(let i=0;i<50;i++) smokes.push(new Smoke());
+    toggleHorrorBtn.addEventListener('click', () => {
+      if (!isHorrorActive) {
+        body.classList.add('horror-mode');
+        horrorOverlay.style.display = 'block';
+        toggleHorrorBtn.textContent = 'Вернуться в свет';
+        isHorrorActive = true;
+      } else {
+        body.classList.remove('horror-mode');
+        horrorOverlay.style.display = 'none';
+        toggleHorrorBtn.textContent = 'Активировать хоррор';
+        isHorrorActive = false;
+      }
+    });
 
-  function animate() {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    smokes.forEach(s => s.draw());
-    requestAnimationFrame(animate);
-  }
-  animate();
+    // ==== АНИМАЦИЯ ПРИ ПРОКРУТКЕ ====
+    const observerOptions = {
+      threshold: 0.1
+    };
 
-  window.addEventListener('resize', ()=>{
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  });
-</script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Для проектов и достижений
+    document.querySelectorAll('.project-card, .badge').forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+
+    // ==== КНОПКА "GO TO MY PORTFOLIO" ====
+    // Убираем при нажатии
+    goToPortfolioBtn.addEventListener('click', () => {
+      goToPortfolioBtn.style.opacity = 0;
+      goToPortfolioBtn.style.pointerEvents = 'none';
+    });
+  </script>
 
 </body>
 </html>
