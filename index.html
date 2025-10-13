@@ -1,173 +1,213 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ковалева Виктория — Портфолио</title>
-  <style>
-    /* === Основной стиль === */
-    :root {
-      --sky-light: #e6f3ff;
-      --sky: #b6dcff;
-      --sky-dark: #3b82f6;
-      --text-dark: #1e293b;
-      --text-light: #475569;
-      --white: #ffffff;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ковалева Виктория – Портфолио</title>
+<style>
+  /* Базовые стили */
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+    background: linear-gradient(120deg, #0a0a0a, #1a1a2e);
+    color: #fff;
+  }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+  /* Дымный фон */
+  #smoke {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: url('https://i.imgur.com/f0r0Hxq.png') repeat;
+    animation: smokeMove 60s linear infinite;
+    opacity: 0.4;
+    mix-blend-mode: screen;
+  }
 
-    body {
-      font-family: "Inter", "Segoe UI", sans-serif;
-      background: linear-gradient(to bottom, var(--sky-light), var(--white));
-      color: var(--text-dark);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-    }
+  @keyframes smokeMove {
+    0% {background-position: 0 0;}
+    100% {background-position: 1000px 1000px;}
+  }
 
-    header {
-      text-align: center;
-      padding: 80px 20px 40px;
-    }
+  /* Контейнер контента */
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: auto;
+    padding: 50px 20px;
+  }
 
-    header h1 {
-      font-size: 2.8rem;
-      background: linear-gradient(90deg, var(--sky-dark), #60a5fa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
+  h1 {
+    font-size: 3em;
+    text-align: center;
+    color: #ff66ff;
+    text-shadow: 0 0 10px #ff66ff, 0 0 20px #ff66ff;
+  }
 
-    header p {
-      font-size: 1.2rem;
-      color: var(--text-light);
-      margin-top: 10px;
-    }
+  h2 {
+    color: #66ccff;
+    text-shadow: 0 0 5px #66ccff;
+  }
 
-    main {
-      width: 90%;
-      max-width: 800px;
-      background: var(--white);
-      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.1);
-      border-radius: 20px;
-      padding: 40px;
-      margin-bottom: 60px;
-    }
+  p, li {
+    font-size: 1.2em;
+    line-height: 1.6;
+  }
 
-    section {
-      margin-bottom: 40px;
-    }
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
 
-    h2 {
-      font-size: 1.6rem;
-      color: var(--sky-dark);
-      margin-bottom: 15px;
-      border-left: 5px solid var(--sky-dark);
-      padding-left: 10px;
-    }
+  /* Кнопки */
+  .button {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 20px 10px 0 0;
+    font-size: 1.2em;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #ff66ff;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    transition: 0.3s;
+    text-align: center;
+    box-shadow: 0 0 10px #ff66ff;
+  }
 
-    ul {
-      list-style: none;
-      padding-left: 15px;
-    }
+  .button:hover {
+    color: #ff66ff;
+    box-shadow: 0 0 20px #ff66ff, 0 0 30px #ff66ff;
+  }
 
-    li::before {
-      content: "✨";
-      margin-right: 8px;
-      color: var(--sky-dark);
-    }
+  /* Силуэт девушки */
+  #girl {
+    position: fixed;
+    bottom: 0;
+    right: 50%;
+    transform: translateX(50%) scale(0);
+    width: 200px;
+    height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    box-shadow: 0 0 50px #ff66ff;
+    transition: 1s ease;
+    z-index: 3;
+  }
 
-    .projects a {
-      color: var(--sky-dark);
-      text-decoration: none;
-      transition: 0.3s;
-    }
+  #girl.show {
+    transform: translateX(50%) scale(1);
+  }
 
-    .projects a:hover {
-      text-decoration: underline;
-    }
+  /* Контакты */
+  #contacts {
+    position: fixed;
+    bottom: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    padding: 20px 40px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 1s ease;
+    z-index: 3;
+  }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 0.9rem;
-      color: var(--text-light);
-    }
+  #contacts.show {
+    bottom: 50px;
+  }
 
-    footer a {
-      color: var(--sky-dark);
-      text-decoration: none;
-      font-weight: 500;
-    }
+  #contacts a {
+    color: #66ccff;
+    text-decoration: none;
+    display: block;
+    margin: 5px 0;
+  }
 
-    footer a:hover {
-      text-decoration: underline;
-    }
+  /* Разделы */
+  section {
+    margin-bottom: 50px;
+  }
 
-    /* Анимации */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    header, main, footer {
-      animation: fadeIn 1s ease;
-    }
-  </style>
+</style>
 </head>
 <body>
-  <header>
-    <h1>Ковалева Виктория</h1>
-    <p>Студентка 1 курса НИУ ВШЭ — Санкт-Петербург<br>Школа информатики, физики и технологий<br>Направление: Программирование и инжиниринг компьютерных игр</p>
-  </header>
 
-  <main>
-    <section>
-      <h2>Обо мне</h2>
-      <p>
-        Привет 👋 Я Виктория — начинающий разработчик игр и цифровых миров.  
-        Увлекаюсь созданием интерактивных проектов, где технологии встречаются с креативом.  
-        Стремлюсь создавать виртуальные пространства, которые вдохновляют и объединяют людей.
-      </p>
-    </section>
+<div id="smoke"></div>
 
-    <section>
-      <h2>Навыки</h2>
-      <ul>
-        <li>Игровое программирование (C#, Unity, Roblox Studio)</li>
-        <li>Основы 3D-моделирования и дизайна</li>
-        <li>HTML, CSS, JavaScript — создание веб-приложений</li>
-        <li>Git и GitHub — контроль версий</li>
-        <li>Творческое мышление и командная работа</li>
-      </ul>
-    </section>
+<div class="container">
+  <h1>Ковалева Виктория</h1>
+  <h2>Программирование и инжиниринг компьютерных игр</h2>
 
-    <section class="projects">
-      <h2>Проекты и участие</h2>
-      <p>Я принимала участие в разработке элементов для <strong>Minecraft</strong> и <strong>Roblox</strong>, создавая визуальные и геймплейные решения.  
-      Также участвовала в учебных и творческих коллаборациях по разработке интерактивных миров и мини-игр.</p>
-    </section>
+  <section>
+    <h2>Обо мне</h2>
+    <p>Я студентка первого курса НИУ ВШЭ Санкт-Петербург, Школа информатики, физики и технологий. Я увлекаюсь разработкой игр, принимала участие в проектах Minecraft и Roblox.</p>
+  </section>
 
-    <section>
-      <h2>Цели</h2>
-      <p>Хочу развиваться в геймдизайне и программировании, объединяя код и искусство.  
-      Моя мечта — создать собственную игру, которая подарит игрокам чувство вдохновения, как когда-то Minecraft 🎮</p>
-    </section>
-  </main>
+  <section>
+    <h2>Навыки и планы</h2>
+    <ul>
+      <li>Frontend & Backend разработка</li>
+      <li>Создание детективных и хоррор игр</li>
+      <li>Проектирование игровых механик и интерактивного контента</li>
+    </ul>
+  </section>
 
-  <footer>
-    <p>📧 <a href="mailto:viktoria.kovaleva@example.com">viktoria.kovaleva@example.com</a></p>
-    <p>🌐 <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a></p>
-  </footer>
+  <section>
+    <button class="button" id="horrorBtn">Хочу хоррор-эффект</button>
+  </section>
+</div>
+
+<!-- Силуэт девушки -->
+<div id="girl"></div>
+
+<!-- Контакты -->
+<div id="contacts">
+  <p>📧 vikolekovaleva@edu.hse.ru</p>
+  <p>☎️ 8 931 361 31 31</p>
+  <p>💬 <a href="https://t.me/kov_vo" target="_blank">Telegram</a></p>
+  <p>💀 <a href="https://vk.com/kov_vo" target="_blank">VK</a></p>
+</div>
+
+<!-- Кнопка контактов -->
+<div style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3;">
+  <button class="button" id="contactBtn">Связаться со мной</button>
+</div>
+
+<!-- Аудио -->
+<audio id="horrorAudio" src="horror-sound.mp3"></audio>
+
+<script>
+  const girl = document.getElementById('girl');
+  const horrorBtn = document.getElementById('horrorBtn');
+  const horrorAudio = document.getElementById('horrorAudio');
+  const contactBtn = document.getElementById('contactBtn');
+  const contacts = document.getElementById('contacts');
+
+  // Хоррор эффект
+  horrorBtn.addEventListener('click', () => {
+    girl.classList.add('show');
+    horrorAudio.currentTime = 0;
+    horrorAudio.play();
+    setTimeout(() => {
+      girl.classList.remove('show');
+    }, 5000);
+  });
+
+  // Вылазка контактов
+  contactBtn.addEventListener('click', () => {
+    contacts.classList.toggle('show');
+  });
+</script>
+
 </body>
 </html>
+
