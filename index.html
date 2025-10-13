@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ковалева Виктория — Портфолио</title>
+  <style>
+    /* === Основной стиль === */
+    :root {
+      --sky-light: #e6f3ff;
+      --sky: #b6dcff;
+      --sky-dark: #3b82f6;
+      --text-dark: #1e293b;
+      --text-light: #475569;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom, var(--sky-light), var(--white));
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, var(--sky-dark), #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-top: 10px;
+    }
+
+    main {
+      width: 90%;
+      max-width: 800px;
+      background: var(--white);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 60px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      color: var(--sky-dark);
+      margin-bottom: 15px;
+      border-left: 5px solid var(--sky-dark);
+      padding-left: 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 15px;
+    }
+
+    li::before {
+      content: "✨";
+      margin-right: 8px;
+      color: var(--sky-dark);
+    }
+
+    .projects a {
+      color: var(--sky-dark);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .projects a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    footer a {
+      color: var(--sky-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Анимации */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header, main, footer {
+      animation: fadeIn 1s ease;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ковалева Виктория</h1>
+    <p>Студентка 1 курса НИУ ВШЭ — Санкт-Петербург<br>Школа информатики, физики и технологий<br>Направление: Программирование и инжиниринг компьютерных игр</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Обо мне</h2>
+      <p>
+        Привет 👋 Я Виктория — начинающий разработчик игр и цифровых миров.  
+        Увлекаюсь созданием интерактивных проектов, где технологии встречаются с креативом.  
+        Стремлюсь создавать виртуальные пространства, которые вдохновляют и объединяют людей.
+      </p>
+    </section>
+
+    <section>
+      <h2>Навыки</h2>
+      <ul>
+        <li>Игровое программирование (C#, Unity, Roblox Studio)</li>
+        <li>Основы 3D-моделирования и дизайна</li>
+        <li>HTML, CSS, JavaScript — создание веб-приложений</li>
+        <li>Git и GitHub — контроль версий</li>
+        <li>Творческое мышление и командная работа</li>
+      </ul>
+    </section>
+
+    <section class="projects">
+      <h2>Проекты и участие</h2>
+      <p>Я принимала участие в разработке элементов для <strong>Minecraft</strong> и <strong>Roblox</strong>, создавая визуальные и геймплейные решения.  
+      Также участвовала в учебных и творческих коллаборациях по разработке интерактивных миров и мини-игр.</p>
+    </section>
+
+    <section>
+      <h2>Цели</h2>
+      <p>Хочу развиваться в геймдизайне и программировании, объединяя код и искусство.  
+      Моя мечта — создать собственную игру, которая подарит игрокам чувство вдохновения, как когда-то Minecraft 🎮</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>📧 <a href="mailto:viktoria.kovaleva@example.com">viktoria.kovaleva@example.com</a></p>
+    <p>🌐 <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a></p>
+  </footer>
+</body>
+</html>
