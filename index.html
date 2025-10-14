@@ -117,7 +117,6 @@
     .badge img { max-width: 80%; max-height: 80%; }
     .projects-section { padding-bottom: 3rem; text-align: center; }
     .projects-section h2 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--violet); }
-    .projects-section p { color: #542e6c; margin-bottom: 2rem; }
     .projects-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 2rem; max-width: 1200px; margin: 0 auto;
@@ -128,6 +127,7 @@
       display: flex; align-items: center; justify-content: center; 
       box-shadow: 0 4px 14px rgba(0,0,0,0.1);
       font-weight: 700; font-size: 1.15rem; color: #6a5acd;
+      text-decoration: none;
     }
     .project-card:nth-child(2) { background: var(--nude2); }
     .project-card:nth-child(3) { background: var(--nude3); }
@@ -135,6 +135,11 @@
     .project-card:nth-child(5) { background: var(--nude5); }
     .project-card:nth-child(6) { background: var(--nude3); }
     .project-card:nth-child(7) { background: var(--nude2); }
+    .project-card:hover {
+      box-shadow: 0 0 20px var(--pink);
+      color: var(--pink);
+      transition: color 0.3s ease, box-shadow 0.3s ease;
+    }
     .contacts { margin: 3rem 0; text-align: center; }
     .contacts h2 { color: var(--violet); margin-bottom: 0.5rem; }
     .contact-list {
@@ -170,6 +175,12 @@
       margin-top: 0.8rem;
       font-weight: 600;
     }
+    #controls {
+      margin-top: 6px;
+      color: var(--violet);
+      font-weight: 600;
+      font-size: 1rem;
+    }
   </style>
 </head>
 <body>
@@ -177,7 +188,7 @@
     <img src="https://avatars.githubusercontent.com/u/147524997?s=400&u=69266309e7391234738012a071e8d6f996592aed&v=4"
          alt="Виктория Ковалёва" class="landing-photo">
     <h1>Виктория Ковалёва</h1>
-    <div class="landing-sub">Full-stack разработчик и создатель хоррор-игр</div>
+    <div class="landing-sub">Full-stack разработчик и создатель игр</div>
     <div class="landing-langs">
       <span class="landing-lang-pill">Python</span>
       <span class="landing-lang-pill">Java</span>
@@ -188,7 +199,7 @@
       <span class="landing-lang-pill">JavaScript</span>
       <span class="landing-lang-pill">Git</span>
     </div>
-    <div class="landing-phrase">дальше-больше</div>
+    <div class="landing-phrase">Дальше-Больше</div>
     <button class="landing-button" id="goToPortfolio">Перейти в портфолио</button>
     <div class="landing-links">
       <a href="mailto:vikolekovaleva@edu.hse.ru">Email</a>
@@ -210,7 +221,7 @@
         <p><strong>Цели:</strong></p>
         <ul>
           <li>Стать full-stack разработчиком</li>
-          <li>Создавать собственные сайты и игры</li>
+          <li>Создавать собственные сайты</li>
           <li>Разрабатывать детективные и хоррор-игры</li>
         </ul>
       </div>
@@ -270,6 +281,7 @@
     <div id="snake-game-container">
       <canvas id="snakeGame" width="400" height="400"></canvas>
       <div id="score">Счет: 0</div>
+      <div id="controls">Управление: стрелочки на клавиатуре</div>
     </div>
   </div>
 
@@ -389,4 +401,5 @@
 </script>
 </body>
 </html>
+
 
