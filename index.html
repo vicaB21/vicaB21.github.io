@@ -5,189 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Портфолио Виктории Ковалёвой</title>
   <style>
-    /* === ГЛОБАЛЬНЫЕ СТИЛИ === */
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-
+    * {
+      margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif;
+    }
     :root {
       --bg: #f9f5f8;
       --text: #333;
       --pink: #e91e63;
       --neutral: #ffffff;
     }
-
     body {
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
       transition: background 0.5s ease, color 0.5s ease;
     }
-
-    /* === ТЁМНЫЙ РЕЖИМ (для будущего использования) === */
     .dark-mode {
       background: #000;
       color: #ccc;
       --bg: #000;
       --text: #ccc;
     }
-
-    /* === ЭФФЕКТЫ ЗАСТАВКИ-ПРЕДУПРЕЖДЕНИЯ === */
-    .warning-screen {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 50% 40%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.65) 60%, #000 100%), #0a0a0a;
-      display: grid;
-      place-items: center;
-      z-index: 1000;
-      animation: fadeIn 0.6s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; } to { opacity: 1; }
-    }
-
-    .warning-card {
-      width: min(860px, 92vw);
-      padding: 2rem;
-      border-radius: 14px;
-      background: rgba(15,15,15,0.92);
-      color: #fff;
-      border: 2px solid #ff0033;
-      box-shadow: 0 0 40px rgba(255,0,0,0.5);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* неоновые линии по краю */
-    .warning-card:before,
-    .warning-card:after {
-      content: '';
-      position: absolute;
-      width: 120%;
-      height: 2px;
-      left: -10%;
-      background: linear-gradient(90deg, transparent, #ff1744 25%, #ff1744 75%, transparent);
-      filter: blur(0.5px);
-      animation: glow 2.5s infinite;
-    }
-    .warning-card:before { top: 8px; transform: rotate(0.5deg); }
-    .warning-card:after { bottom: 8px; transform: rotate(-0.5deg); }
-
-    @keyframes glow {
-      0% { opacity: 0.4; transform: translateX(-2px); }
-      50% { opacity: 1; transform: translateX(2px); }
-      100% { opacity: 0.4; transform: translateX(-2px); }
-    }
-
-    .warning-title {
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-shadow: 0 0 6px #ff4d4d, 0 0 12px #ff2a2a;
-      margin-bottom: 0.75rem;
-      display: inline-block;
-      animation: flicker 1.8s infinite;
-    }
-
-    @keyframes flicker {
-      0% { opacity: 1; transform: translateY(0); }
-      40% { opacity: 0.9; transform: translateY(-1px); }
-      60% { opacity: 0.95; transform: translateY(1px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .warning-sub {
-      color: #ffdddd;
-      margin-bottom: 1rem;
-      font-size: 1.05rem;
-      text-shadow: 0 0 6px rgba(255,0,0,0.6);
-    }
-
-    .warning-list {
-      margin: 0.75rem 0 1.25rem 1.25rem;
-      line-height: 1.6;
-    }
-
-    .warning-cta {
-      display: inline-block;
-      padding: 0.85rem 1.4rem;
-      border-radius: 999px;
-      border: 2px solid #ff4d4d;
-      color: #ffdddd;
-      background: transparent;
-      font-weight: 700;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      transition: all 0.25s ease;
-      box-shadow: 0 0 12px rgba(255,0,0,0.6);
-    }
-
-    .warning-cta:hover {
-      background: #ff4d4d;
-      color: #160606;
-      transform: scale(1.03);
-    }
-
-    /* ХОРРОР-ИЗЛОЖЕНИЕ (мягко приглушаем на основном контенте) */
-    .warning-cursor {
-      position: absolute;
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      background: rgba(255,0,0,0.7);
-      filter: drop-shadow(0 0 6px #ff0000);
-      pointer-events: none;
-      animation: chase 2s linear infinite;
-    }
-    @keyframes chase {
-      0% { transform: translate(0,0); }
-      50% { transform: translate(6px, -6px); }
-      100% { transform: translate(0,0); }
-    }
-
-    /* === НАЧАЛЬНАЯ СТРАНИЦА (после закрытия предупреждения) === */
+    /* Упрощённая стартовая страница */
     .landing {
       height: 100vh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 2rem;
-      background: linear-gradient(135deg, #2b0000 0%, #000000 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #2b0000;
       color: #ffdde1;
+      gap: 1rem;
+      text-align: center;
     }
-
     .landing h1 {
       font-size: 3rem;
-      margin-bottom: 0.75rem;
-      text-shadow: 0 0 8px #ff4d4d;
     }
-
-    .landing-sub {
-      font-size: 1.05rem;
-      color: #ffd6d6;
-      margin-bottom: 1.5rem;
+    .landing p {
+      font-size: 1.25rem;
     }
-
     .landing-button {
       padding: 1rem 2rem;
       font-size: 1.15rem;
-      background: transparent;
-      border: 2px solid #ff4d4d;
-      color: #ff4d4d;
+      background: var(--pink);
+      border: none;
       border-radius: 30px;
+      color: white;
       cursor: pointer;
-      transition: all 0.3s ease;
-      text-transform: uppercase;
       font-weight: 700;
-      box-shadow: 0 0 12px rgba(255,0,0,0.5);
+      text-transform: uppercase;
+      box-shadow: 0 0 12px rgba(233, 30, 99, 0.7);
+      transition: background 0.3s ease;
     }
-
     .landing-button:hover {
-      background: #ff4d4d;
-      color: #000;
-      transform: scale(1.05);
+      background: #c2185b;
     }
-
-    /* === ОСНОВНОЙ КОНТЕНТ === */
     .main-content {
       display: none;
       padding: 3rem 2rem;
@@ -195,186 +67,307 @@
       margin: 0 auto;
       transition: color 0.5s ease, background 0.5s ease;
     }
-
     .main-content.visible {
       display: block;
     }
-
-    /* Базовые секции (чтобы не ломать остальное): оставляем стили как в оригинале,
-       но они будут адаптированы под темную тему при необходимости. */
     .header { text-align: center; margin-bottom: 2rem; }
     .header h1 { font-size: 2.5rem; color: #333; }
 
-    /* Остальной CSS оригинального проекта можно подхватить ниже,
-       но для краткости не повторяю здесь весь длинный набор. */
-    /* ... (сюда можно вставить полный оригинальный стиль секций: профиль, образование, достижения, проекты, контакты) ... */
-
-    /* Простой стилизованный пример для плавного перехода к контенту */
-    .section {
-      margin: 2rem 0;
+    .profile-section {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .info-box {
+      flex: 1;
+      min-width: 250px;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+    }
+    .info-box h2 {
+      color: #6a5acd;
+      margin-bottom: 0.5rem;
+    }
+    .photo-box {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .photo-circle {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #e0b6f1;
+      background: url('https://i.imgur.com/7VXkZlJ.png') center/cover;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .education {
+      margin: 3rem 0;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .education h2 {
+      text-align: center;
+      color: #6a5acd;
+      margin-bottom: 2rem;
+    }
+    .timeline-item {
+      padding: 1rem 2rem;
+      margin-bottom: 2rem;
+    }
+    .achievements {
+      margin: 3rem 0;
+      text-align: center;
+    }
+    .achievements h2 {
+      color: #6a5acd;
+      margin-bottom: 2rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .badge {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .projects-section {
+      padding-bottom: 3rem;
+      text-align: center;
+    }
+    .projects-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+    .projects-section p {
+      color: #555;
+      margin-bottom: 2rem;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .project-card {
+      position: relative;
+      height: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      color: white;
+    }
+    .card-bg {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: filter 0.3s ease;
+    }
+    .card-content {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .project-card:hover .card-content {
+      opacity: 1;
+      background: rgba(0,0,0,0.5);
+    }
+    .visit-btn {
+      margin-top: 1rem;
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .contacts {
+      margin: 3rem 0;
+      text-align: center;
+    }
+    .contacts h2 {
+      color: #6a5acd;
+      margin-bottom: 0.5rem;
+    }
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .contact-list a {
+      color: var(--pink);
+      text-decoration: none;
+    }
+    /* Кнопка тёмного режима */
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      border: 1px solid var(--pink);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--pink);
+      font-weight: 600;
+      transition: background 0.3s, color 0.3s;
+    }
+    .dark-toggle:hover {
+      background: var(--pink);
+      color: var(--neutral);
     }
   </style>
 </head>
 <body>
 
-  <!-- ЭФФЕКТ ПРЕДУПРЕЖДЕНИЯ: страница-«заставка» -->
-  <div class="warning-screen" id="warningScreen" aria-label="Страница предупреждения">
-    <div class="warning-card">
-      <div class="warning-cursor" id="warningCursor" style="top:50%; left:50%;"></div>
-      <div class="warning-content">
-        <div class="warning-title" id="warningTitle">ПОВЕРИТЕ ВАШЕГО БОЖЕСТВА ТЕМНОТЫ</div>
-        <p class="warning-sub" id="warningSubtitle" style="margin-top:6px;">
-          Внимание. Неоновые сигналы активности системы. Продолжить к портфолио?
-        </p>
-        <ul class="warning-list" aria-label="Список предупреждений">
-          <li>Автоматическая защита контента активна</li>
-          <li>Загрузки оптимизированы под тёмную тему</li>
-          <li>Ссылка на раздел My Recent Work сохранена</li>
-        </ul>
-        <button class="warning-cta" id="enterPortfolio">Перейти в портфолио</button>
-      </div>
-    </div>
+  <!-- Упрощённая стартовая страница -->
+  <div class="landing" id="landing">
+    <h1>Виктория Ковалёва</h1>
+    <p>Добро пожаловать в мое портфолио</p>
+    <button class="landing-button" id="goToPortfolio">Перейти в портфолио</button>
   </div>
 
-  <!-- НАЧАЛЬНЫЙ ЭКРАН -->
-  <div class="landing" id="landing" style="display:none;">
-    <div>
-      <h1>Виктория Ковалёва</h1>
-      <p class="landing-sub">Портфолио начинающего разработчика</p>
-      <button class="landing-button" id="goToPortfolio">GO TO MY PORTFOLIO</button>
-    </div>
-  </div>
-
-  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <!-- Основной контент -->
   <div class="main-content" id="mainContent">
 
-    <!-- КНОПКА ТЁМНОГО РЕЖИМА -->
-    <button class="dark-toggle" id="toggleDark" aria-label="Переключить тёмный режим" style="position: fixed; top: 20px; right: 20px; padding: .6rem 1.2rem;">
-      Тёмный режим
-    </button>
+    <button class="dark-toggle" id="toggleDark" aria-label="Переключить тёмный режим">Тёмный режим</button>
 
-    <!-- ЗАГОЛОВОК -->
     <div class="header section" id="profileHeader">
       <h1>Портфолио</h1>
     </div>
 
-    <!-- ПРОФИЛЬ -->
-    <div class="profile-section section" id="profileSection" style="display:flex; gap:3rem; flex-wrap:wrap;">
-      <div class="info-box" style="flex:1; min-width:250px; background:white; padding:1.5rem; border-radius:12px;">
-        <h2 style="color:#6a5acd; margin-bottom:0.5rem;">Личная информация</h2>
+    <div class="profile-section section" id="profileSection">
+      <div class="info-box">
+        <h2>Личная информация</h2>
         <p><strong>Имя:</strong> Ковалёва Виктория Олеговна</p>
         <p><strong>Дата рождения:</strong> 25.01.2008 (17 лет)</p>
         <p><strong>Город:</strong> Санкт-Петербург</p>
         <p><strong>Цели:</strong></p>
-        <ul style="padding-left:1.5rem; line-height:1.6;">
+        <ul>
           <li>Стать full-stack разработчиком</li>
           <li>Создавать собственные сайты и игры</li>
           <li>Разрабатывать детективные и хоррор-игры</li>
         </ul>
       </div>
-      <div class="photo-box" style="flex:1; min-width:250px; display:flex; justify-content:center; align-items:center;">
-        <div class="photo-circle" style="width:200px; height:200px; border-radius:50%; overflow:hidden; border:4px solid #e0b6f1; background:url('https://i.imgur.com/7VXkZlJ.png') center/cover; box-shadow:0 4px 12px rgba(0,0,0,0.1);"></div>
+      <div class="photo-box">
+        <div class="photo-circle"></div>
       </div>
     </div>
 
-    <!-- ОБРАЗОВАНИЕ -->
-    <div class="education section" style="margin:3rem 0;">
-      <h2 style="text-align:center; color:#6a5acd; margin-bottom:2rem;">Образование</h2>
-      <div class="timeline" style="position:relative; max-width:600px; margin:0 auto;">
-        <div class="timeline-item" style="padding:1rem 2rem; position:relative; width:50%; margin-bottom:2rem;">
+    <div class="education section">
+      <h2>Образование</h2>
+      <div class="timeline">
+        <div class="timeline-item">
           <h3>2025–2029</h3>
           <p>НИУ ВШЭ, Санкт-Петербург<br>Школа информатики, физики и технологий<br>Направление: Программирование и инжиниринг компьютерных игр</p>
         </div>
-        <div class="timeline-item" style="padding:1rem 2rem; position:relative; width:50%; margin-bottom:2rem;">
+        <div class="timeline-item">
           <h3>2021–2025</h3>
           <p>Президентский ФМЛ №239<br>Углублённое изучение математики и информатики</p>
         </div>
-        <div class="timeline-item" style="padding:1rem 2rem; position:relative; width:50%; margin-bottom:2rem;">
+        <div class="timeline-item">
           <h3>2014–2021</h3>
           <p>Физико-математический лицей №366</p>
         </div>
       </div>
     </div>
 
-    <!-- ДОСТИЖЕНИЯ -->
-    <div class="achievements section" style="margin:3rem 0;">
-      <h2 style="text-align:center; color:#6a5acd; margin-bottom:2rem;">Достижения</h2>
-      <div class="badges" style="display:flex; flex-wrap:wrap; justify-content:center; gap:1.5rem;">
-        <div class="badge" style="width:100px; height:100px; background:white; border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
-          <img src="https://cdn-icons-png.flaticon.com/512/1057/1057464.png" alt="Olympiad" style="max-width:80%; max-height:80%;">
-        </div>
-        <div class="badge" style="width:100px; height:100px; background:white; border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
-          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972195.png" alt="Minecraft" style="max-width:80%; max-height:80%;">
-        </div>
-        <div class="badge" style="width:100px; height:100px; background:white; border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
-          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972197.png" alt="Roblox" style="max-width:80%; max-height:80%;">
-        </div>
-        <div class="badge" style="width:100px; height:100px; background:white; border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
-          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972196.png" alt="PUBG" style="max-width:80%; max-height:80%;">
-        </div>
+    <div class="achievements section">
+      <h2>Достижения</h2>
+      <div class="badges">
+        <div class="badge"><img src="https://cdn-icons-png.flaticon.com/512/1057/1057464.png" alt="Olympiad" style="max-width:80%; max-height:80%;"></div>
+        <div class="badge"><img src="https://cdn-icons-png.flaticon.com/512/2972/2972195.png" alt="Minecraft" style="max-width:80%; max-height:80%;"></div>
+        <div class="badge"><img src="https://cdn-icons-png.flaticon.com/512/2972/2972197.png" alt="Roblox" style="max-width:80%; max-height:80%;"></div>
+        <div class="badge"><img src="https://cdn-icons-png.flaticon.com/512/2972/2972196.png" alt="PUBG" style="max-width:80%; max-height:80%;"></div>
       </div>
     </div>
 
-    <!-- ПРОЕКТЫ -->
-    <div class="projects-section section" style="padding:0 0 3rem 0; text-align:center;">
-      <h2 style="font-size:2.5rem; margin-bottom:.5rem; color:#333;">My Recent Work</h2>
-      <p style="color:#555; margin-bottom:2rem;">Here are a few past design projects I've worked on. Want to see more? <a href="mailto:vikolekovaleva@edu.hse.ru">Email me.</a></p>
-      <div class="projects-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:2rem; max-width:1200px; margin:0 auto;">
-        <!-- Карточки остаются без изменений (ссылки сохранены) -->
-        <a href="https://wfdesignbuild.com/" target="_blank" class="project-card" style="position:relative; height:300px; border-radius:12px; overflow:hidden; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-          <div class="card-bg" style="width:100%; height:100%; background-size:cover; background-position:center; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://wfdesignbuild.com/wp-content/uploads/2024/04/DJI_0013-belowhero-afterfullservicecivilengineering-3-1.jpg');"></div>
-          <div class="card-content" style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; opacity:0; transition:opacity .3s;">
+    <div class="projects-section section">
+      <h2>My Recent Work</h2>
+      <p>Here are a few past design projects I've worked on. Want to see more? <a href="mailto:vikolekovaleva@edu.hse.ru">Email me.</a></p>
+      <div class="projects-grid">
+        <a href="https://wfdesignbuild.com/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://wfdesignbuild.com/wp-content/uploads/2024/04/DJI_0013-belowhero-afterfullservicecivilengineering-3-1.jpg');"></div>
+          <div class="card-content">
             <img src="https://wfdesignbuild.com/wp-content/uploads/2024/04/wf-design-build-logo.png" alt="WF Design + Build" style="max-width:180px; max-height:80px; filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));">
-            <button class="visit-btn" style="margin-top:1rem; background:transparent; border:2px solid white; color:white; padding:.75rem 1.5rem; border-radius:30px; font-weight:700;">Visit Website →</button>
+            <button class="visit-btn">Visit Website →</button>
           </div>
         </a>
 
-        <a href="https://www.glcsolutions.ca/" target="_blank" class="project-card" style="position:relative; height:300px; border-radius:12px; overflow:hidden; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-          <div class="card-bg" style="width:100%; height:100%; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://www.glcsolutions.ca/wp-content/uploads/2024/04/glc-solutions-bg.jpg');"></div>
-          <div class="card-content" style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; opacity:0; transition:opacity .3s;">
+        <a href="https://www.glcsolutions.ca/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://www.glcsolutions.ca/wp-content/uploads/2024/04/glc-solutions-bg.jpg');"></div>
+          <div class="card-content">
             <img src="https://www.glcsolutions.ca/wp-content/uploads/2024/04/glc-solutions-logo.png" alt="GLC Solutions" style="max-width:180px; max-height:80px; filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));">
-            <button class="visit-btn" style="margin-top:1rem; background:transparent; border:2px solid white; color:white; padding:.75rem 1.5rem; border-radius:30px; font-weight:700;">Visit Website →</button>
+            <button class="visit-btn">Visit Website →</button>
           </div>
         </a>
 
-        <a href="https://www.chronicled.com/" target="_blank" class="project-card" style="position:relative; height:300px; border-radius:12px; overflow:hidden; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-          <div class="card-bg" style="width:100%; height:100%; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://cdn.prod.website-files.com/5e387f889619c7f925b2ed39/67124764cbc0d0bc71c63744_fi-ss-arrow-small-right%201.svg');"></div>
-          <div class="card-content" style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; opacity:0; transition:opacity .3s;">
+        <a href="https://www.chronicled.com/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://cdn.prod.website-files.com/5e387f889619c7f925b2ed39/67124764cbc0d0bc71c63744_fi-ss-arrow-small-right%201.svg');"></div>
+          <div class="card-content">
             <img src="https://cdn.prod.website-files.com/5e387f889619c7f925b2ed39/64a96184d558b9f040fb7de9_ray.jpeg" alt="Chronicled" style="max-width:180px; max-height:80px; filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));">
-            <button class="visit-btn" style="margin-top:1rem; background:transparent; border:2px solid white; color:white; padding:.75rem 1.5rem; border-radius:30px; font-weight:700;">Visit Website →</button>
+            <button class="visit-btn">Visit Website →</button>
           </div>
         </a>
 
-        <a href="https://coupalcranes.com/" target="_blank" class="project-card" style="position:relative; height:300px; border-radius:12px; overflow:hidden; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-          <div class="card-bg" style="width:100%; height:100%; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://coupalcranes.com/images/coupal-bg.jpg');"></div>
-          <div class="card-content" style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; opacity:0; transition:opacity .3s;">
+        <a href="https://coupalcranes.com/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://coupalcranes.com/images/coupal-bg.jpg');"></div>
+          <div class="card-content">
             <img src="https://coupalcranes.com/images/coupal-logo.png" alt="Coupal Cranes" style="max-width:180px; max-height:80px;">
-            <button class="visit-btn" style="margin-top:1rem; background:transparent; border:2px solid white; color:white; padding:.75rem 1.5rem; border-radius:30px; font-weight:700;">Visit Website →</button>
+            <button class="visit-btn">Visit Website →</button>
           </div>
         </a>
 
-        <a href="https://www.wedler.com/" target="_blank" class="project-card" style="position:relative; height:300px; border-radius:12px; overflow:hidden; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-          <div class="card-bg" style="width:100%; height:100%; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://www.wedler.com/wp-content/uploads/2024/04/DJI_0013-belowhero-afterfullservicecivilengineering-3-1.jpg');"></div>
-          <div class="card-content" style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; opacity:0; transition:opacity .3s;">
+        <a href="https://www.wedler.com/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://www.wedler.com/wp-content/uploads/2024/04/DJI_0013-belowhero-afterfullservicecivilengineering-3-1.jpg');"></div>
+          <div class="card-content">
             <img src="https://www.wedler.com/wp-content/uploads/2024/04/wedler-logo.png" alt="Wedler Engineering" style="max-width:180px; max-height:80px;">
-            <button class="visit-btn" style="margin-top:1rem; background:transparent; border:2px solid white; color:white; padding:.75rem 1.5rem; border-radius:30px; font-weight:700;">Visit Website →</button>
+            <button class="visit-btn">Visit Website →</button>
           </div>
         </a>
 
-        <a href="https://burkettandco.ca/" target="_blank" class="project-card" style="position:relative; height:300px; border-radius:12px; overflow:hidden; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-          <div class="card-bg" style="width:100%; height:100%; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://burkettandco.ca/wp-content/uploads/2024/04/burkett-bg.jpg');"></div>
-          <div class="card-content" style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; opacity:0; transition:opacity .3s;">
+        <a href="https://burkettandco.ca/" target="_blank" class="project-card">
+          <div class="card-bg" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://burkettandco.ca/wp-content/uploads/2024/04/burkett-bg.jpg');"></div>
+          <div class="card-content">
             <img src="https://burkettandco.ca/wp-content/uploads/2024/04/burkett-logo.png" alt="Burkett & Co" style="max-width:180px; max-height:80px;">
-            <button class="visit-btn" style="margin-top:1rem; background:transparent; border:2px solid white; color:white; padding:.75rem 1.5rem; border-radius:30px; font-weight:700;">Visit Website →</button>
+            <button class="visit-btn">Visit Website →</button>
           </div>
         </a>
       </div>
     </div>
 
-    <!-- КОНТАКТЫ -->
-    <div class="contacts section" style="margin:3rem 0; text-align:center;">
-      <h2 style="color:#6a5acd; margin-bottom:0.5rem;">Контакты</h2>
-      <div class="contact-list" style="display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; margin-top:1rem;">
+    <div class="contacts section">
+      <h2>Контакты</h2>
+      <div class="contact-list">
         <div class="contact-item">Email: <a href="mailto:vikulekovaleva@edu.hse.ru">vikulekovaleva@edu.hse.ru</a></div>
         <div class="contact-item">GitHub: <a href="#" aria-label="GitHub">github.com/</a></div>
         <div class="contact-item">LinkedIn: <a href="#" aria-label="LinkedIn">linkedin.com/in/</a></div>
@@ -384,33 +377,17 @@
   </div>
 
   <script>
-    // Пояснение запусков:
-    // 1) Показываем лендинг/предупреждение при загрузке, далее по клику показываем основной контент.
-    // 2) Также предусмотрен прямой переход к контенту через кнопку в warning screen.
-
-    // ЭФФЕКТ ПРЕДУПРЕЖДЕНИЯ
-    const warningScreen = document.getElementById('warningScreen');
-    const enterPortfolio = document.getElementById('enterPortfolio');
-    const goToPortfolio = document.getElementById('goToPortfolio');
     const landing = document.getElementById('landing');
     const mainContent = document.getElementById('mainContent');
+    const goToPortfolio = document.getElementById('goToPortfolio');
+    const toggleDark = document.getElementById('toggleDark');
 
-    // Коротко: нельзя автоматически закрывать предупреждение; пользователь должен нажать.
-    enterPortfolio.addEventListener('click', () => {
-      warningScreen.style.display = 'none';
+    goToPortfolio.addEventListener('click', () => {
+      landing.style.display = 'none';
       mainContent.style.display = 'block';
       document.body.style.overflow = 'auto';
     });
 
-    // Переход к контенту через лендинг (если пользователь не любит предупреждение)
-    goToPortfolio.addEventListener('click', () => {
-      // Плавный переход: скрыть лендинг и показать контент
-      landing.style.display = 'none';
-      mainContent.style.display = 'block';
-    });
-
-    // Переключение тёмного режима
-    const toggleDark = document.getElementById('toggleDark');
     toggleDark.addEventListener('click', () => {
       document.body.classList.toggle('dark-mode');
       if (document.body.classList.contains('dark-mode')) {
@@ -419,19 +396,7 @@
         toggleDark.textContent = 'Тёмный режим';
       }
     });
-
-    // Эмуляция курсора-следа на warning screen (необязательная декоративная часть)
-    const warningCursor = document.getElementById('warningCursor');
-    if (warningCursor) {
-      document.addEventListener('mousemove', (e) => {
-        const x = e.clientX;
-        const y = e.clientY;
-        warningCursor.style.left = x + 'px';
-        warningCursor.style.top = y + 'px';
-      });
-    }
-
-    // Предвратили автоматическое close; ждём действия пользователя.
   </script>
 </body>
 </html>
+
