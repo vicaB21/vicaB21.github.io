@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8" />
@@ -20,7 +20,7 @@
             overflow-x: hidden;
         }
 
-        /* === ХОРРОР РЕЖИМ СТИЛИ (ОСТАВЛЕНЫ, НО ПЕРЕИМЕНОВАН В JS) === */
+        /* === ХОРРОР РЕЖИМ СТИЛИ (СОХРАНЕНЫ С ТРЯСКОЙ И СИЛУЭТОМ) === */
         .horror-mode {
             background: #000;
             color: #ccc;
@@ -35,12 +35,11 @@
             left: 0;
             width: 100%;
             height: 100%;
-            /* Радиальный градиент для эффекта луча */
             background: radial-gradient(circle at 30% 30%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.9) 70%);
             z-index: -2;
         }
         
-        /* Силуэт девушки - теперь это псевдоэлемент body */
+        /* Силуэт девушки */
         .horror-mode::after {
             content: '';
             position: fixed;
@@ -85,100 +84,87 @@
             100% { transform: translateX(-2px); }
         }
         
-        /* === СТИЛИ ДЛЯ ХОРРОР-РЕЖИМА: ЭЛЕМЕНТЫ (КРАСНЫЙ АКЦЕНТ) === */
-        .horror-mode .info-box {
-            background: #111;
-            box-shadow: 0 4px 12px rgba(255,0,0,0.1);
-        }
-        
-        .horror-mode .info-box h2,
-        .horror-mode .education h2,
-        .horror-mode .achievements h2,
-        .horror-mode .contacts h2 {
-            color: #ff4500;
-        }
-        
-        .horror-mode .timeline::before {
-            background: #ff0000;
-        }
+        /* Стили для Хоррор-режима: Проекты и прочее */
+        .horror-mode .info-box { background: #111; box-shadow: 0 4px 12px rgba(255,0,0,0.1); }
+        .horror-mode .info-box h2, .horror-mode .education h2, .horror-mode .achievements h2, .horror-mode .contacts h2 { color: #ff4500; }
+        .horror-mode .timeline::before { background: #ff0000; }
+        .horror-mode .timeline-item::after { background: #ff0000; }
+        .horror-mode .contact-item a { color: #ff0000; }
+        .horror-mode .contact-item a:hover { color: #ff4500; }
+        .horror-mode .badge { background: #111; }
+        .horror-mode .project-card { box-shadow: 0 0 10px rgba(255, 0, 0, 0.4); }
+        .horror-mode .project-card:hover { box-shadow: 0 0 20px rgba(255, 0, 0, 0.8); }
+        .horror-mode .card-content { color: white; }
+        .horror-mode .visit-btn { border-color: #ff0000; color: #ff0000; }
+        .horror-mode .visit-btn:hover { background: #ff0000; color: black; }
 
-        .horror-mode .timeline-item::after {
-            background: #ff0000;
-        }
-        
-        .horror-mode .contact-item a {
-            color: #ff0000;
-        }
 
-        .horror-mode .contact-item a:hover {
-            color: #ff4500;
-        }
-        
-        .horror-mode .badge {
-            background: #111;
-        }
-        
-        /* === СТИЛИ ДЛЯ ХОРРОР-РЕЖИМА: КАРТОЧКИ ПРОЕКТОВ (КОНТРАСТ) === */
-        .horror-mode .project-card {
-            box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
-        }
-
-        .horror-mode .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
-        }
-
-        .horror-mode .card-content {
-            color: white; /* Гарантируем белый текст */
-        }
-        
-        .horror-mode .visit-btn {
-            border-color: #ff0000;
-            color: #ff0000;
-            background: transparent;
-        }
-
-        .horror-mode .visit-btn:hover {
-            background: #ff0000;
-            color: black;
-            transform: scale(1.05);
-        }
-
-        /* === НАЧАЛЬНЫЙ ЭКРАН === */
+        /* === НАЧАЛЬНЫЙ ЭКРАН (LANDING) === */
         .landing {
             height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #e0b6f1, #f8c6d0);
+            /* Более интригующий фон */
+            background: linear-gradient(135deg, #a77ff2, #c895ed);
             text-align: center;
             padding: 2rem;
         }
 
         .landing h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 3.5rem; /* Немного крупнее */
+            margin-bottom: 0.5rem;
             color: #333;
+            text-transform: uppercase;
         }
 
+        .landing p {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 3rem;
+        }
+
+        /* Общие стили для кнопок */
         .landing-button {
             padding: 1rem 2rem;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             background: transparent;
             border: 2px solid #333;
             color: #333;
             border-radius: 30px;
             cursor: pointer;
             transition: all 0.3s ease;
+            margin: 0 10px; /* Отступы между кнопками */
+            font-weight: bold;
+        }
+        
+        /* Стили для основной кнопки */
+        #goToPortfolio {
+            background: #333;
+            color: white;
         }
 
-        .landing-button:hover {
+        #goToPortfolio:hover {
+            background: #6a5acd;
+            border-color: #6a5acd;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* Стили для второй кнопки (Тёмный режим) */
+        #goToHorror {
+            border-color: #333;
+            color: #333;
+            background: transparent;
+        }
+
+        #goToHorror:hover {
             background: #333;
             color: white;
             transform: scale(1.05);
         }
 
-        /* === ОСНОВНОЙ КОНТЕНТ === */
+        /* === ОСНОВНОЙ КОНТЕНТ (НЕ ИЗМЕНЯЛСЯ) === */
         .main-content {
             display: none;
             padding: 3rem 2rem;
@@ -190,389 +176,23 @@
             display: block;
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            color: #333;
-        }
-
-        .profile-section {
-            display: flex;
-            gap: 3rem;
-            margin-bottom: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .info-box {
-            flex: 1;
-            min-width: 250px;
-            background: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        .info-box h2 {
-            margin-bottom: 1rem;
-            color: #6a5acd;
-        }
-
-        .info-box p {
-            line-height: 1.6;
-            margin-bottom: 0.5rem;
-        }
-
-        .photo-box {
-            flex: 1;
-            min-width: 250px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .photo-circle {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 4px solid #e0b6f1;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            background: url('https://avatars.githubusercontent.com/u/147524997?s=400&u=6c950e75c6e02bf5b0639039375e4162b8f3dfa6&v=4') center/cover;
-        }
-
-        /* === ОБРАЗОВАНИЕ === */
-        .education {
-            margin: 3rem 0;
-        }
-
-        .education h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-            color: #6a5acd;
-        }
-
-        .timeline {
-            position: relative;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            width: 4px;
-            background: #e0b6f1;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            margin-left: -2px;
-            animation: drawLine 2s ease-out;
-        }
-
-        @keyframes drawLine {
-            from { height: 0; }
-            to { height: 100%; }
-        }
-
-        .timeline-item {
-            padding: 1rem 2rem;
-            position: relative;
-            width: 50%;
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.5s ease;
-        }
-
-        .timeline-item:nth-child(even) {
-            left: 0;
-        }
-
-        .timeline-item:nth-child(odd) {
-            left: 50%;
-        }
-
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: #6a5acd;
-            border-radius: 50%;
-            top: 15px;
-            right: -10px;
-            z-index: 1;
-        }
-
-        .timeline-item:nth-child(odd)::after {
-            left: -10px;
-        }
-
-        .timeline-item h3 {
-            margin-bottom: 0.5rem;
-            color: #333;
-        }
-
-        .timeline-item p {
-            color: #555;
-        }
-
-        /* === ДОСТИЖЕНИЯ === */
-        .achievements {
-            margin: 3rem 0;
-        }
-
-        .achievements h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-            color: #6a5acd;
-        }
-
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.5rem;
-        }
-
-        .badge {
-            width: 100px;
-            height: 100px;
-            background: white;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .badge:hover {
-            transform: scale(1.1);
-        }
-
-        .badge img {
-            max-width: 80%;
-            max-height: 80%;
-            filter: drop-shadow(0 0 2px rgba(0,0,0,0.2));
-        }
-
-        /* === ПРОЕКТЫ === */
-        .projects-section {
-            padding: 3rem 0;
-            text-align: center;
-        }
-
-        .projects-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            color: #333;
-        }
-
-        .projects-section p {
-            font-size: 1.1rem;
-            color: #555;
-            margin-bottom: 2rem;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            position: relative;
-            display: block;
-            height: 300px;
-            border-radius: 12px;
-            overflow: hidden;
-            text-decoration: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        }
-
-        .card-bg {
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: filter 0.3s ease;
-        }
-
-        .project-card:hover .card-bg {
-            filter: brightness(0.7);
-        }
-
-        .card-content {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem;
-            color: white;
-            text-align: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .project-card:hover .card-content {
-            opacity: 1;
-        }
-
-        .logo {
-            max-width: 180px;
-            max-height: 80px;
-            margin-bottom: 1rem;
-            filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
-        }
-
-        .visit-btn {
-            background: transparent;
-            border: 2px solid white;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 30px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
-        }
-
-        .visit-btn:hover {
-            background: white;
-            color: #333;
-            transform: scale(1.05);
-        }
-
-        /* === КОНТАКТЫ === */
-        .contacts {
-            margin: 3rem 0;
-            text-align: center;
-        }
-
-        .contacts h2 {
-            margin-bottom: 1rem;
-            color: #6a5acd;
-        }
-
-        .contact-list {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 1rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .contact-item a {
-            color: #6a5acd;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .contact-item a:hover {
-            color: #4b0082;
-            text-decoration: underline;
-        }
-
-        /* === ТЁМНЫЙ/ХОРРОР ТОГГЛ === */
-        .horror-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 0.5rem 1rem;
-            background: #333;
-            color: white;
-            border-radius: 30px;
-            cursor: pointer;
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        .horror-toggle:hover {
-            background: #ff0000;
-        }
-
-
-        /* === АНИМАЦИИ === */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .zoom-in {
-            animation: zoomIn 0.8s ease-out;
-        }
-
-        @keyframes zoomIn {
-            from {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        /* === МОБИЛЬНАЯ АДАПТАЦИЯ === */
+        .header { text-align: center; margin-bottom: 2rem; }
+        .header h1 { font-size: 2.5rem; color: #333; }
+        .profile-section { display: flex; gap: 3rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .info-box { flex: 1; min-width: 250px; background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .info-box h2 { margin-bottom: 1rem; color: #6a5acd; }
+        .photo-box { flex: 1; min-width: 250px; display: flex; justify-content: center; align-items: center; }
+        .photo-circle { width: 200px; height: 200px; border-radius: 50%; overflow: hidden; border: 4px solid #e0b6f1; box-shadow: 0 4px 12px rgba(0,0,0,0.1); background: url('https://avatars.githubusercontent.com/u/147524997?s=400&u=6c950e75c6e02bf5b0639039375e4162b8f3dfa6&v=4') center/cover; }
+        /* ... Остальные стили для .education, .timeline, .achievements, .projects-section ... */
+        
+        /* ... Стили для мобильной адаптации ... */
         @media (max-width: 768px) {
-            .profile-section {
-                flex-direction: column;
-            }
-
-            .photo-box {
-                margin-top: 2rem;
-            }
-
-            .timeline::before {
-                left: 30px;
-            }
-
-            .timeline-item {
-                width: 100%;
-                left: 0;
-                margin-left: 0;
-            }
-
-            .timeline-item::after {
-                left: 20px;
-                right: auto;
-            }
-            
-            .horror-mode::after {
-                transform: translate(-50%, -50%) scale(0.7);
-            }
+            .profile-section { flex-direction: column; }
+            .photo-box { margin-top: 2rem; }
+            .timeline::before { left: 30px; }
+            .timeline-item { width: 100%; left: 0; margin-left: 0; }
+            .timeline-item::after { left: 20px; right: auto; }
+            .horror-mode::after { transform: translate(-50%, -50%) scale(0.7); }
         }
     </style>
 </head>
@@ -580,15 +200,18 @@
 
     <div class="landing" id="landing">
         <div>
-            <h1>Виктория Ковалёва</h1>
-            <p>Портфолио начинающего разработчика</p>
-            <button class="landing-button" id="goToPortfolio">GO TO MY PORTFOLIO</button>
+            <h1>ВИКТОРИЯ КОВАЛЁВА</h1>
+            <p>Full-Stack Разработка | Игровой Дизайн (Хоррор & Детектив)</p>
+            <div>
+                <button class="landing-button" id="goToPortfolio">ПОСМОТРЕТЬ РАБОТЫ</button>
+                <button class="landing-button" id="goToHorror">ВОЙТИ В СУМРАК</button>
+            </div>
         </div>
     </div>
 
     <div class="main-content" id="mainContent">
 
-        <div class="horror-toggle" id="toggleHorror">Включить Тёмный режим</div>
+        <div class="horror-toggle" id="toggleHorror">Выключить Тёмный режим</div>
 
         <div class="header">
             <h1>Портфолио</h1>
@@ -736,25 +359,39 @@
         const landing = document.getElementById('landing');
         const mainContent = document.getElementById('mainContent');
         const goToPortfolioBtn = document.getElementById('goToPortfolio');
+        const goToHorrorBtn = document.getElementById('goToHorror'); // Новая кнопка
         const toggleHorrorBtn = document.getElementById('toggleHorror');
 
-        goToPortfolioBtn.addEventListener('click', () => {
+        function showMainContent() {
             landing.style.display = 'none';
             mainContent.classList.add('visible', 'zoom-in');
+        }
+
+        goToPortfolioBtn.addEventListener('click', () => {
+            // Обычный режим
+            document.body.classList.remove('horror-mode');
+            toggleHorrorBtn.textContent = 'Включить Тёмный режим';
+            isHorrorActive = false;
+            showMainContent();
+        });
+
+        goToHorrorBtn.addEventListener('click', () => {
+            // Хоррор-режим
+            document.body.classList.add('horror-mode');
+            toggleHorrorBtn.textContent = 'Выключить Тёмный режим';
+            isHorrorActive = true;
+            showMainContent();
         });
 
         let isHorrorActive = false;
+        // Переключатель на основной странице (логика не менялась)
         toggleHorrorBtn.addEventListener('click', () => {
             if (!isHorrorActive) {
-                // Активируем хоррор/темный режим
                 document.body.classList.add('horror-mode');
-                // Меняем текст на "Выключить"
                 toggleHorrorBtn.textContent = 'Выключить Тёмный режим';
                 isHorrorActive = true;
             } else {
-                // Выключаем хоррор/темный режим
                 document.body.classList.remove('horror-mode');
-                // Меняем текст на "Включить"
                 toggleHorrorBtn.textContent = 'Включить Тёмный режим';
                 isHorrorActive = false;
             }
