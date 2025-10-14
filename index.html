@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Портфолио Виктории Ковалёвой</title>
   <style>
-    * { margin:0; padding:0; box-sizing: border-box; font-family: 'Inter', sans-serif;}
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
     :root {
       --bg: linear-gradient(135deg, #e3e3ff 0%, #f9f5f8 60%, #ffe4ef 100%);
       --text: #333;
@@ -19,177 +19,360 @@
       --nude3: #f6cfc7;
       --nude4: #ecd7d2;
       --nude5: #f1e3df;
-      /* для игры */
       --snake-head: #6a5acd;
       --snake-body: #b491fa;
       --food-color: #ff99cc;
       --game-bg: #f4f4f4;
       --game-border: #b491fa;
+      --tile-2: #f9f6f2;
+      --tile-4: #eee4da;
+      --tile-8: #f3b27a;
+      --tile-16: #f69664;
+      --tile-32: #f77c5f;
+      --tile-64: #f75f3b;
+      --tile-128: #edd073;
+      --tile-256: #edcc62;
+      --tile-512: #edc950;
+      --tile-1024: #edc53f;
+      --tile-2048: #edc22e;
     }
-    body { background: var(--bg); color: var(--text); transition: background 0.5s ease, color 0.5s ease; }
-    .dark-mode { background: #1a1333; color: #eee; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+    .dark-mode {
+      background: #1a1333;
+      color: #eee;
+    }
     .landing {
-      height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
-      background: var(--bg); color: #542e6c; gap: 1.8rem; text-align: center; position:relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg);
+      color: #542e6c;
+      gap: 1.8rem;
+      text-align: center;
+      position: relative;
     }
     .landing-photo {
       box-shadow: 0 0 0 7px #f3e7ff, 0 0 35px var(--violet), 0 0 70px var(--pink);
-      border-radius: 50%; width: 160px; height: 160px; object-fit: cover; margin-bottom: 1rem; background: #fff;
+      border-radius: 50%;
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      background: #fff;
     }
     .landing h1 {
-      font-size: 2.8rem; font-weight: 800; color: var(--violet);
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--violet);
       text-shadow: 0 0 16px var(--blue)80, 0 0 24px var(--pink)80;
     }
-    .landing-sub { font-size: 1.13rem; color: #914ede; margin-bottom: 0.55rem; letter-spacing: 0.5px; }
+    .landing-sub {
+      font-size: 1.13rem;
+      color: #914ede;
+      margin-bottom: 0.55rem;
+      letter-spacing: 0.5px;
+    }
     .landing-langs {
-      display: flex; flex-wrap: wrap; justify-content: center; gap:1.1rem; margin-bottom: 0.5rem; font-size: 1.04rem;
-      color: #2a628f; font-weight: 600; letter-spacing: 0.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.1rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.04rem;
+      color: #2a628f;
+      font-weight: 600;
+      letter-spacing: 0.5px;
     }
     .landing-lang-pill {
-      padding: 0.25rem 1.1rem; border-radius: 24px; background: linear-gradient(90deg, var(--violet) 0%, var(--pink) 70%, var(--blue) 100%);
-      color:#fff; font-weight: 600; font-size: 1rem; margin-bottom: 0.3rem; box-shadow:0 2px 16px #dbe2fa40;
+      padding: 0.25rem 1.1rem;
+      border-radius: 24px;
+      background: linear-gradient(90deg, var(--violet) 0%, var(--pink) 70%, var(--blue) 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      box-shadow: 0 2px 16px #dbe2fa40;
     }
     .landing-phrase {
-      margin-top: 0.7rem; font-size: 1.12rem; color: var(--violet); font-weight: 600; letter-spacing: 0.6px;
+      margin-top: 0.7rem;
+      font-size: 1.12rem;
+      color: var(--violet);
+      font-weight: 600;
+      letter-spacing: 0.6px;
     }
     .landing-button {
-      padding: 1rem 2.6rem; font-size: 1.22rem;
+      padding: 1rem 2.6rem;
+      font-size: 1.22rem;
       background: linear-gradient(90deg, var(--violet) 0%, var(--pink) 60%, var(--blue) 100%);
-      border: none; border-radius: 30px; color: #fff; font-weight: 700; cursor: pointer;
-      text-transform: uppercase; box-shadow: var(--button-glow);
-      transition: box-shadow 0.3s, background 0.3s; position: relative; outline: none; z-index: 1;
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: var(--button-glow);
+      transition: box-shadow 0.3s, background 0.3s;
+      position: relative;
+      outline: none;
+      z-index: 1;
     }
     .landing-button:hover {
       box-shadow: 0 0 32px #c583ff, 0 0 48px var(--pink), 0 0 70px var(--blue);
       background: linear-gradient(90deg, var(--pink) 10%, var(--violet) 70%, var(--blue) 100%);
     }
-    .landing-links { margin-top: 1.2rem; display: flex; gap: 2.2rem; justify-content: center; }
-    .landing-links a {
-      color: var(--violet); font-size: 1.4rem; text-decoration: none; transition: color 0.3s; font-weight: 500;
+    .landing-links {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 2.2rem;
+      justify-content: center;
     }
-    .landing-links a:hover { color: var(--pink); }
-    .main-content { display: none; padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
-    .main-content.visible { display: block; }
-    .header { text-align: center; margin-bottom: 2rem; }
-    .header h1 { font-size: 2.5rem; color: #542e6c; }
-    .profile-section { display: flex; gap: 3rem; flex-wrap: wrap; }
+    .landing-links a {
+      color: var(--violet);
+      font-size: 1.4rem;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-weight: 500;
+    }
+    .landing-links a:hover {
+      color: var(--pink);
+    }
+    .main-content {
+      display: none;
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .main-content.visible {
+      display: block;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header h1 {
+      font-size: 2.5rem;
+      color: #542e6c;
+    }
+    .profile-section {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
     .info-box {
-      flex: 1; min-width: 250px; background: #fff; padding: 1.5rem; border-radius: 12px;
+      flex: 1;
+      min-width: 250px;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
       box-shadow: 0 0 15px #efe2fb;
     }
     .info-box p {
-      margin-bottom: 0.7rem; font-weight: 600; font-size: 1.05rem; color: #4b3d8a;
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #4b3d8a;
     }
-    .photo-box { flex: 1; min-width: 250px; display: flex; justify-content: center; align-items: center; }
+    .photo-box {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
     .profile-photo {
-      width: 200px; height: 200px; border-radius: 50%; overflow: hidden;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
       border: 4px solid #ffd6f6;
       background: url('https://avatars.githubusercontent.com/u/147524997?s=400&u=69266309e7391234738012a071e8d6f996592aed&v=4') center/cover no-repeat;
       box-shadow: 0 4px 30px #d1cffe;
     }
     .education {
-      margin: 3rem 0; max-width: 600px; margin-left: auto; margin-right: auto;
-      position: relative; padding-left: 30px; border-left: 3px solid var(--violet);
+      margin: 3rem 0;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      padding-left: 30px;
+      border-left: 3px solid var(--violet);
     }
-    .education h2 { text-align: center; color: #914ede; margin-bottom: 2rem; }
+    .education h2 {
+      text-align: center;
+      color: #914ede;
+      margin-bottom: 2rem;
+    }
     .timeline-item {
-      position: relative; margin-bottom: 2rem; padding-left: 20px;
+      position: relative;
+      margin-bottom: 2rem;
+      padding-left: 20px;
     }
     .timeline-item::before {
-      content: ''; position: absolute; left: -14px; top: 7px; width: 14px; height: 14px;
-      background-color: var(--violet); border-radius: 50%; border: 3px solid #fff;
+      content: '';
+      position: absolute;
+      left: -14px;
+      top: 7px;
+      width: 14px;
+      height: 14px;
+      background-color: var(--violet);
+      border-radius: 50%;
+      border: 3px solid #fff;
       box-shadow: 0 0 0 2px #ffd6f6;
     }
-    .timeline-item h3 { margin-bottom: 0.25rem; color: #914ede; }
-    .achievements { margin: 3rem 0; text-align: center; }
-    .achievements h2 { color: var(--violet); margin-bottom: 2rem; }
-    .badges {
-      display: flex; flex-wrap: nowrap; justify-content: center; gap: 1.5rem;
-      overflow-x: auto; padding-bottom: 0.5rem;
+    .timeline-item h3 {
+      margin-bottom: 0.25rem;
+      color: #914ede;
     }
-    .badge {
-      width: 100px; height: 100px; background: #fff; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px #e0e0fa;
-      cursor: pointer; transition: transform 0.2s ease; flex-shrink: 0;
-    }
-    .badge:hover { transform: scale(1.08); }
-    .badge img { max-width: 80%; max-height: 80%; }
-    .projects-section { padding-bottom: 3rem; text-align: center; }
-    .projects-section h2 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--violet); }
-    .projects-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem; max-width: 1200px; margin: 0 auto;
-    }
-    .project-card {
-      height: 300px; border-radius: 16px; overflow: hidden;
-      background: var(--nude1);
-      display: flex; align-items: center; justify-content: center; 
-      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-      font-weight: 700; font-size: 1.15rem; color: #6a5acd;
-      text-decoration: none;
-    }
-    .project-card:nth-child(2) { background: var(--nude2); }
-    .project-card:nth-child(3) { background: var(--nude3); }
-    .project-card:nth-child(4) { background: var(--nude4); }
-    .project-card:nth-child(5) { background: var(--nude5); }
-    .project-card:nth-child(6) { background: var(--nude3); }
-    .project-card:nth-child(7) { background: var(--nude2); }
-    .project-card:hover {
-      box-shadow: 0 0 20px var(--pink);
-      color: var(--pink);
-      transition: color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .contacts { margin: 3rem 0; text-align: center; }
-    .contacts h2 { color: var(--violet); margin-bottom: 0.5rem; }
-    .contact-list {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;
-      margin-top: 1rem; font-size: 1rem;
-    }
-    .contact-list a { color: #914ede; text-decoration: none; }
-    .dark-toggle {
-      position: fixed; top: 20px; right: 20px; padding: 0.6rem 1.2rem;
-      cursor: pointer; border: 1px solid var(--violet); border-radius: 6px;
-      background: transparent; color: var(--violet); font-weight: 600;
-      transition: background 0.3s, color 0.3s;
-      z-index: 10;
-    }
-    .dark-toggle:hover { background: var(--violet); color: #fff; }
-
-    /* Стили для игры змейка */
-    #snake-game-container {
-      max-width: 420px;
-      margin: 3rem auto;
+    .achievements {
+      margin: 3rem 0;
       text-align: center;
     }
-    #snakeGame {
+    .achievements h2 {
+      color: var(--violet);
+      margin-bottom: 2rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    .badge {
+      width: 100px;
+      height: 100px;
+      background: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px #e0e0fa;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .badge:hover {
+      transform: scale(1.08);
+    }
+    .badge img {
+      max-width: 80%;
+      max-height: 80%;
+    }
+    .projects-section {
+      padding-bottom: 3rem;
+      text-align: center;
+    }
+    .projects-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--violet);
+    }
+    .projects-section p {
+      color: #542e6c;
+      margin-bottom: 2rem;
+    }
+    .projects-grid {
+      display: flex;
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .game-container {
+      background: var(--nude1);
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 1rem;
+      width: 400px;
+      text-align: center;
+    }
+    #snakeGame,
+    #game2048Canvas,
+    #platformerCanvas {
       background: var(--game-bg);
       border: 3px solid var(--game-border);
       border-radius: 12px;
       display: block;
       margin: 0 auto;
     }
-    #score {
+    #score,
+    #score2048,
+    #infoPlatformer {
+      margin-top: 0.8rem;
       font-size: 1.25rem;
       color: var(--violet);
-      margin-top: 0.8rem;
       font-weight: 600;
     }
-    #controls {
+    .game-title {
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--violet);
+    }
+    .game-controls {
       margin-top: 6px;
       color: var(--violet);
       font-weight: 600;
       font-size: 1rem;
     }
+    .contacts {
+      margin: 3rem 0;
+      text-align: center;
+    }
+    .contacts h2 {
+      color: var(--violet);
+      margin-bottom: 0.5rem;
+    }
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .contact-list a {
+      color: #914ede;
+      text-decoration: none;
+    }
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      border: 1px solid var(--violet);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--violet);
+      font-weight: 600;
+      transition: background 0.3s, color 0.3s;
+      z-index: 10;
+    }
+    .dark-toggle:hover {
+      background: var(--violet);
+      color: #fff;
+    }
   </style>
 </head>
 <body>
-  <div class="landing" id="landing">
-    <img src="https://avatars.githubusercontent.com/u/147524997?s=400&u=69266309e7391234738012a071e8d6f996592aed&v=4"
-         alt="Виктория Ковалёва" class="landing-photo">
+  <div id="landing" role="main" aria-label="Главный экран портфолио" class="landing">
+    <img
+      src="https://avatars.githubusercontent.com/u/147524997?s=400&u=69266309e7391234738012a071e8d6f996592aed&v=4"
+      alt="Виктория Ковалёва"
+      class="landing-photo"
+    />
     <h1>Виктория Ковалёва</h1>
     <div class="landing-sub">Full-stack разработчик и создатель игр</div>
-    <div class="landing-langs">
+    <div class="landing-langs" aria-label="Языки программирования">
       <span class="landing-lang-pill">Python</span>
       <span class="landing-lang-pill">Java</span>
       <span class="landing-lang-pill">C++</span>
@@ -200,22 +383,32 @@
       <span class="landing-lang-pill">Git</span>
     </div>
     <div class="landing-phrase">дальше-больше</div>
-    <button class="landing-button" id="goToPortfolio">Перейти в портфолио</button>
-    <div class="landing-links">
+    <button id="goToPortfolio" class="landing-button" aria-label="Перейти в портфолио">
+      Перейти в портфолио
+    </button>
+    <div class="landing-links" aria-label="Контакты">
       <a href="mailto:vikolekovaleva@edu.hse.ru">Email</a>
-      <a href="https://t.me/kov_vo">Telegram</a>
-      <a href="https://vk.com/kov_vo">VK</a>
+      <a href="https://t.me/kov_vo" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="https://vk.com/kov_vo" target="_blank" rel="noopener noreferrer">VK</a>
     </div>
   </div>
 
-  <div class="main-content" id="mainContent">
-    <button class="dark-toggle" id="toggleDark" aria-label="Переключить тёмный режим">Тёмный режим</button>
+  <main
+    id="mainContent"
+    role="main"
+    aria-label="Основной контент портфолио"
+    tabindex="-1"
+    class="main-content"
+  >
+    <button id="toggleDark" class="dark-toggle" aria-label="Переключить тёмный режим">
+      Тёмный режим
+    </button>
 
-    <div class="header section" id="profileHeader">
+    <section id="profileHeader" class="header section" tabindex="0">
       <h1>Портфолио</h1>
-    </div>
+    </section>
 
-    <div class="profile-section section" id="profileSection">
+    <section id="profileSection" class="profile-section section">
       <div class="info-box">
         <p>Ковалёва Виктория Олеговна, 17 лет, г. Санкт-Петербург</p>
         <p><strong>Цели:</strong></p>
@@ -225,182 +418,610 @@
           <li>Разрабатывать детективные и хоррор-игры</li>
         </ul>
       </div>
-      <div class="photo-box">
-        <div class="profile-photo"></div>
+      <div class="photo-box" >
+        <div
+          class="profile-photo"
+          aria-label="Фотография Виктории Ковалёвой"
+        ></div>
       </div>
-    </div>
+    </section>
 
-    <div class="education section">
+    <section class="education section">
       <h2>Образование</h2>
       <div class="timeline-item">
         <h3>2025–2029</h3>
-        <p>НИУ ВШЭ, Санкт-Петербург<br>Школа информатики, физики и технологий<br>Направление: Программирование и инжиниринг компьютерных игр</p>
+        <p>
+          НИУ ВШЭ, Санкт-Петербург<br />
+          Школа информатики, физики и технологий<br />
+          Направление: Программирование и инжиниринг компьютерных игр
+        </p>
       </div>
       <div class="timeline-item">
         <h3>2021–2025</h3>
-        <p>Президентский ФМЛ №239<br>Углублённое изучение математики и информатики</p>
+        <p>
+          Президентский ФМЛ №239<br />
+          Углублённое изучение математики и информатики
+        </p>
       </div>
       <div class="timeline-item">
         <h3>2014–2021</h3>
         <p>Физико-математический лицей №366</p>
       </div>
-    </div>
+    </section>
 
-    <div class="achievements section">
+    <section class="achievements section">
       <h2>Достижения</h2>
       <div class="badges">
         <a href="https://www.roblox.com" target="_blank" class="badge" aria-label="Roblox">
-          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972197.png" alt="Roblox">
+          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972197.png" alt="Roblox" />
         </a>
         <a href="https://www.minecraft.net" target="_blank" class="badge" aria-label="Minecraft">
-          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972195.png" alt="Minecraft">
+          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972195.png" alt="Minecraft" />
         </a>
         <a href="https://www.pubgmobile.com" target="_blank" class="badge" aria-label="PUBG Mobile">
-          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972196.png" alt="PUBG Mobile">
+          <img src="https://cdn-icons-png.flaticon.com/512/2972/2972196.png" alt="PUBG Mobile" />
         </a>
         <a href="https://olympiads.ru" target="_blank" class="badge" aria-label="Olympiad">
-          <img src="https://cdn-icons-png.flaticon.com/512/1057/1057464.png" alt="Olympiad">
+          <img src="https://cdn-icons-png.flaticon.com/512/1057/1057464.png" alt="Olympiad" />
         </a>
       </div>
-    </div>
+    </section>
 
-    <div class="projects-section section">
+    <section class="projects-section section">
       <h2>My Recent Work</h2>
-      <p>Here are a few past design projects I've worked on. Want to see more? <a href="mailto:vikolekovaleva@edu.hse.ru">Email me.</a></p>
+      <p>
+        Here are a few past design projects I've worked on. Want to see more?
+        <a href="mailto:vikolekovaleva@edu.hse.ru">Email me.</a>
+      </p>
       <div class="projects-grid">
-        <a href="https://wfdesignbuild.com/" target="_blank" class="project-card">WF Design + Build</a>
-        <a href="https://www.glcsolutions.ca/" target="_blank" class="project-card">GLC Solutions</a>
-        <a href="https://www.chronicled.com/" target="_blank" class="project-card">Chronicled</a>
-        <a href="https://coupalcranes.com/" target="_blank" class="project-card">Coupal Cranes</a>
-        <a href="https://www.wedler.com/" target="_blank" class="project-card">Wedler Engineering</a>
-        <a href="https://burkettandco.ca/" target="_blank" class="project-card">Burkett & Co</a>
+        <a href="https://wfdesignbuild.com/" target="_blank" class="project-card">
+          WF Design + Build
+        </a>
+        <a href="https://www.glcsolutions.ca/" target="_blank" class="project-card">
+          GLC Solutions
+        </a>
+        <a href="https://www.chronicled.com/" target="_blank" class="project-card">
+          Chronicled
+        </a>
+        <a href="https://coupalcranes.com/" target="_blank" class="project-card">
+          Coupal Cranes
+        </a>
+        <a href="https://www.wedler.com/" target="_blank" class="project-card">
+          Wedler Engineering
+        </a>
+        <a href="https://burkettandco.ca/" target="_blank" class="project-card">
+          Burkett & Co
+        </a>
       </div>
-    </div>
+    </section>
 
-    <!-- Миниигра змейка -->
-    <div id="snake-game-container">
-      <canvas id="snakeGame" width="400" height="400"></canvas>
-      <div id="score">Счет: 0</div>
-      <div id="controls">Управление: стрелочки на клавиатуре</div>
-    </div>
-  </div>
+    <section
+      style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 3rem 0;"
+      aria-label="Миниигры"
+    >
+      <!-- Змейка -->
+      <div class="game-container" aria-label="Игра Змейка">
+        <div class="game-title">Змейка</div>
+        <canvas id="snakeGame" width="400" height="400" tabindex="0"></canvas>
+        <div id="score">Счет: 0</div>
+        <div class="game-controls">Управление: стрелочки на клавиатуре</div>
+      </div>
 
-<script>
-  const landing = document.getElementById('landing');
-  const mainContent = document.getElementById('mainContent');
-  const goToPortfolio = document.getElementById('goToPortfolio');
-  const toggleDark = document.getElementById('toggleDark');
+      <!-- 2048 -->
+      <div class="game-container" aria-label="Игра 2048">
+        <div class="game-title">2048</div>
+        <canvas id="game2048Canvas" width="400" height="400" tabindex="0"></canvas>
+        <div id="score2048">Счет: 0</div>
+        <div class="game-controls">Управление: стрелочки на клавиатуре</div>
+      </div>
 
-  goToPortfolio.addEventListener('click', () => {
-    landing.style.display = 'none';
-    mainContent.style.display = 'block';
-    document.body.style.overflow = 'auto';
-  });
+      <!-- Платформер -->
+      <div class="game-container" aria-label="Платформер">
+        <div class="game-title">Мини-платформер</div>
+        <canvas id="platformerCanvas" width="400" height="400" tabindex="0"></canvas>
+        <div id="infoPlatformer" class="game-controls">
+          Управление: стрелочки влево/вправо, пробел для прыжка
+        </div>
+      </div>
+    </section>
+  </main>
 
-  if (toggleDark) {
-    toggleDark.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-      if (document.body.classList.contains('dark-mode')) {
-        toggleDark.textContent = 'Светлый режим';
-      } else {
-        toggleDark.textContent = 'Тёмный режим';
-      }
+  <script>
+    const landing = document.getElementById("landing");
+    const mainContent = document.getElementById("mainContent");
+    const goToPortfolio = document.getElementById("goToPortfolio");
+    const toggleDark = document.getElementById("toggleDark");
+
+    goToPortfolio.addEventListener("click", () => {
+      landing.style.display = "none";
+      mainContent.style.display = "block";
+      document.body.style.overflow = "auto";
+      mainContent.focus();
     });
-  }
 
-  (() => {
-    const canvas = document.getElementById('snakeGame');
-    const ctx = canvas.getContext('2d');
-    const box = 20; // размер клетки
-    const boardSize = 20; // 20x20 клеток = 400x400 px
-
-    let snake = [{x: 10, y:10}];
-    let food = {
-      x: Math.floor(Math.random() * boardSize),
-      y: Math.floor(Math.random() * boardSize)
-    };
-
-    let direction = null;
-    let score = 0;
-    const scoreEl = document.getElementById('score');
-
-    function drawCell(x, y, color) {
-        ctx.fillStyle = color;
-        ctx.fillRect(x * box, y * box, box-1, box-1);
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // нарисовать еду
-      drawCell(food.x, food.y, getComputedStyle(document.documentElement).getPropertyValue('--food-color').trim() || '#ff99cc');
-
-      // нарисовать змейку
-      snake.forEach((segment, index) => {
-        drawCell(segment.x, segment.y, index === 0 
-          ? getComputedStyle(document.documentElement).getPropertyValue('--snake-head').trim() || '#6a5acd' 
-          : getComputedStyle(document.documentElement).getPropertyValue('--snake-body').trim() || '#b491fa');
+    if (toggleDark) {
+      toggleDark.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        if (document.body.classList.contains("dark-mode")) {
+          toggleDark.textContent = "Светлый режим";
+        } else {
+          toggleDark.textContent = "Тёмный режим";
+        }
       });
     }
 
-    function collision(head, array) {
-      for (let i = 0; i < array.length; i++) {
-        if (head.x === array[i].x && head.y === array[i].y) return true;
+    // Змейка (код как ранее)
+    (() => {
+      const canvas = document.getElementById("snakeGame");
+      const ctx = canvas.getContext("2d");
+      const box = 20;
+      const boardSize = 20;
+
+      let snake = [{ x: 10, y: 10 }];
+      let food = {
+        x: Math.floor(Math.random() * boardSize),
+        y: Math.floor(Math.random() * boardSize),
+      };
+      let direction = null;
+      let score = 0;
+      const scoreEl = document.getElementById("score");
+
+      function drawCell(x, y, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x * box, y * box, box - 1, box - 1);
       }
-      return false;
-    }
 
-    function update() {
-      if (!direction) return;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawCell(
+          food.x,
+          food.y,
+          getComputedStyle(document.documentElement).getPropertyValue("--food-color").trim() ||
+            "#ff99cc"
+        );
+        snake.forEach((segment, index) => {
+          drawCell(
+            segment.x,
+            segment.y,
+            index === 0
+              ? getComputedStyle(document.documentElement)
+                  .getPropertyValue("--snake-head")
+                  .trim() || "#6a5acd"
+              : getComputedStyle(document.documentElement)
+                  .getPropertyValue("--snake-body")
+                  .trim() || "#b491fa"
+          );
+        });
+      }
 
-      const head = {...snake[0]};
+      function collision(head, array) {
+        for (let i = 0; i < array.length; i++) {
+          if (head.x === array[i].x && head.y === array[i].y) return true;
+        }
+        return false;
+      }
 
-      if (direction === 'LEFT') head.x -= 1;
-      if (direction === 'RIGHT') head.x += 1;
-      if (direction === 'UP') head.y -= 1;
-      if (direction === 'DOWN') head.y += 1;
+      function update() {
+        if (!direction) return;
+        const head = { ...snake[0] };
+        if (direction === "LEFT") head.x -= 1;
+        if (direction === "RIGHT") head.x += 1;
+        if (direction === "UP") head.y -= 1;
+        if (direction === "DOWN") head.y += 1;
+        if (
+          head.x < 0 ||
+          head.x >= boardSize ||
+          head.y < 0 ||
+          head.y >= boardSize ||
+          collision(head, snake)
+        ) {
+          alert("Игра окончена! Счет: " + score);
+          snake = [{ x: 10, y: 10 }];
+          direction = null;
+          score = 0;
+          scoreEl.textContent = `Счет: ${score}`;
+          return;
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score++;
+          scoreEl.textContent = `Счет: ${score}`;
+          while (true) {
+            food.x = Math.floor(Math.random() * boardSize);
+            food.y = Math.floor(Math.random() * boardSize);
+            if (!collision(food, snake)) break;
+          }
+        } else {
+          snake.pop();
+        }
+      }
 
-      if (head.x < 0 || head.x >= boardSize || head.y < 0 || head.y >= boardSize || collision(head, snake)) {
-        alert('Игра окончена! Счет: ' + score);
-        snake = [{x: 10, y: 10}];
-        direction = null;
+      document.addEventListener("keydown", (event) => {
+        if (event.code === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
+        if (event.code === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
+        if (event.code === "ArrowUp" && direction !== "DOWN") direction = "UP";
+        if (event.code === "ArrowDown" && direction !== "UP") direction = "DOWN";
+      });
+
+      function gameLoop() {
+        update();
+        draw();
+      }
+      setInterval(gameLoop, 150);
+    })();
+
+    // 2048 (код как ранее)
+    (() => {
+      const canvas = document.getElementById("game2048Canvas");
+      const ctx = canvas.getContext("2d");
+
+      const size = 4;
+      const tileSize = 90;
+      const tileMargin = 10;
+      const boardSizePx = 400;
+      let board = [];
+      let score = 0;
+      let scoreEl = document.getElementById("score2048");
+
+      function drawBoard() {
+        ctx.clearRect(0, 0, boardSizePx, boardSizePx);
+        ctx.fillStyle = "#cdc1b4";
+        ctx.fillRect(0, 0, boardSizePx, boardSizePx);
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            drawTile(r, c);
+          }
+        }
+      }
+
+      function getTileColor(value) {
+        switch (value) {
+          case 2:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-2")
+                .trim() || "#f9f6f2"
+            );
+          case 4:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-4")
+                .trim() || "#eee4da"
+            );
+          case 8:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-8")
+                .trim() || "#f3b27a"
+            );
+          case 16:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-16")
+                .trim() || "#f69664"
+            );
+          case 32:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-32")
+                .trim() || "#f77c5f"
+            );
+          case 64:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-64")
+                .trim() || "#f75f3b"
+            );
+          case 128:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-128")
+                .trim() || "#edd073"
+            );
+          case 256:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-256")
+                .trim() || "#edcc62"
+            );
+          case 512:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-512")
+                .trim() || "#edc950"
+            );
+          case 1024:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-1024")
+                .trim() || "#edc53f"
+            );
+          case 2048:
+            return (
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--tile-2048")
+                .trim() || "#edc22e"
+            );
+          default:
+            return "#eee4da";
+        }
+      }
+
+      function drawTile(r, c) {
+        let val = board[r][c];
+        let x = c * (tileSize + tileMargin) + tileMargin;
+        let y = r * (tileSize + tileMargin) + tileMargin;
+
+        if (!ctx.roundRect) {
+          ctx.roundRect = function (x, y, w, h, r) {
+            if (w < 2 * r) r = w / 2;
+            if (h < 2 * r) r = h / 2;
+            this.beginPath();
+            this.moveTo(x + r, y);
+            this.arcTo(x + w, y, x + w, y + h, r);
+            this.arcTo(x + w, y + h, x, y + h, r);
+            this.arcTo(x, y + h, x, y, r);
+            this.arcTo(x, y, x + w, y, r);
+            this.closePath();
+            return this;
+          };
+        }
+
+        ctx.fillStyle = val !== 0 ? getTileColor(val) : "#ccc0b3";
+        ctx.roundRect(x, y, tileSize, tileSize, 10);
+        ctx.fill();
+
+        if (val !== 0) {
+          ctx.fillStyle = val <= 4 ? "#776e65" : "#f9f6f2";
+          ctx.font = "bold 28px Arial";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(val, x + tileSize / 2, y + tileSize / 2);
+        }
+      }
+
+      function emptyPositions() {
+        let empties = [];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (board[r][c] === 0) empties.push({ r, c });
+          }
+        }
+        return empties;
+      }
+
+      function addRandomTile() {
+        let empties = emptyPositions();
+        if (empties.length === 0) return;
+        let { r, c } = empties[Math.floor(Math.random() * empties.length)];
+        board[r][c] = Math.random() < 0.9 ? 2 : 4;
+      }
+
+      function initBoard() {
+        board = Array(size)
+          .fill(0)
+          .map(() => Array(size).fill(0));
+        addRandomTile();
+        addRandomTile();
         score = 0;
         scoreEl.textContent = `Счет: ${score}`;
-        return;
+        drawBoard();
       }
 
-      snake.unshift(head);
-
-      if (head.x === food.x && head.y === food.y) {
-        score++;
-        scoreEl.textContent = `Счет: ${score}`;
-        while (true) {
-          food.x = Math.floor(Math.random() * boardSize);
-          food.y = Math.floor(Math.random() * boardSize);
-          if (!collision(food, snake)) break;
+      function slide(row) {
+        let arr = row.filter((val) => val);
+        for (let i = 0; i < arr.length - 1; i++) {
+          if (arr[i] === arr[i + 1]) {
+            arr[i] *= 2;
+            score += arr[i];
+            arr.splice(i + 1, 1);
+          }
         }
-      } else {
-        snake.pop();
+        while (arr.length < size) arr.push(0);
+        return arr;
       }
-    }
 
-    document.addEventListener('keydown', event => {
-      if (event.code === 'ArrowLeft' && direction !== 'RIGHT') direction = 'LEFT';
-      if (event.code === 'ArrowRight' && direction !== 'LEFT') direction = 'RIGHT';
-      if (event.code === 'ArrowUp' && direction !== 'DOWN') direction = 'UP';
-      if (event.code === 'ArrowDown' && direction !== 'UP') direction = 'DOWN';
-    });
+      function rotateMatrix(m) {
+        return m[0].map((_, i) => m.map((row) => row[i]).reverse());
+      }
 
-    function gameLoop() {
-      update();
-      draw();
-    }
+      function moveLeft() {
+        let moved = false;
+        for (let r = 0; r < size; r++) {
+          let original = [...board[r]];
+          let slid = slide(board[r]);
+          board[r] = slid;
+          if (!moved && slid.some((v, i) => v !== original[i])) moved = true;
+        }
+        return moved;
+      }
 
-    setInterval(gameLoop, 150);
-  })();
-</script>
+      function moveRight() {
+        board = board.map((row) => row.reverse());
+        let moved = moveLeft();
+        board = board.map((row) => row.reverse());
+        return moved;
+      }
+
+      function moveUp() {
+        board = rotateMatrix(board);
+        let moved = moveLeft();
+        board = rotateMatrix(rotateMatrix(rotateMatrix(board)));
+        return moved;
+      }
+
+      function moveDown() {
+        board = rotateMatrix(board);
+        let moved = moveRight();
+        board = rotateMatrix(rotateMatrix(rotateMatrix(board)));
+        return moved;
+      }
+
+      function gameOver() {
+        if (emptyPositions().length > 0) return false;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            if (board[r][c] === board[r][c + 1]) return false;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          for (let r = 0; r < size - 1; r++) {
+            if (board[r][c] === board[r + 1][c]) return false;
+          }
+        }
+        return true;
+      }
+
+      const game2048Canvas = document.getElementById("game2048Canvas");
+      game2048Canvas.tabIndex = 0;
+      game2048Canvas.focus();
+
+      function handle2048Key(event) {
+        let moved = false;
+        switch (event.key) {
+          case "ArrowLeft":
+            moved = moveLeft();
+            break;
+          case "ArrowRight":
+            moved = moveRight();
+            break;
+          case "ArrowUp":
+            moved = moveUp();
+            break;
+          case "ArrowDown":
+            moved = moveDown();
+            break;
+        }
+        if (moved) {
+          addRandomTile();
+          drawBoard();
+          scoreEl.textContent = `Счет: ${score}`;
+          if (gameOver()) {
+            alert("Игра окончена! Ваш счет: " + score);
+            initBoard();
+          }
+        }
+      }
+
+      game2048Canvas.addEventListener("keydown", handle2048Key);
+
+      initBoard();
+    })();
+
+    // Платформер
+    (() => {
+      const canvas = document.getElementById("platformerCanvas");
+      const ctx = canvas.getContext("2d");
+      const width = canvas.width;
+      const height = canvas.height;
+      const gravity = 0.6;
+      const friction = 0.7;
+
+      const player = {
+        x: 50,
+        y: height - 50,
+        width: 40,
+        height: 40,
+        velX: 0,
+        velY: 0,
+        jumping: false,
+        color:
+          getComputedStyle(document.documentElement)
+            .getPropertyValue("--violet")
+            .trim() || "#6a5acd",
+      };
+
+      let keys = {};
+
+      const platforms = [
+        { x: 0, y: height - 10, width: width, height: 10 },
+        { x: 100, y: height - 80, width: 90, height: 10 },
+        { x: 230, y: height - 140, width: 90, height: 10 },
+        { x: 100, y: height - 200, width: 90, height: 10 },
+        { x: 0, y: height - 260, width: 90, height: 10 },
+      ];
+
+      function drawPlayer() {
+        ctx.fillStyle = player.color;
+        ctx.fillRect(player.x, player.y, player.width, player.height);
+      }
+
+      function drawPlatforms() {
+        ctx.fillStyle =
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--nude5"
+          ).trim() || "#ecd7d2";
+        platforms.forEach((p) => ctx.fillRect(p.x, p.y, p.width, p.height));
+      }
+
+      function update() {
+        if (keys["ArrowRight"]) {
+          if (player.velX < 5) player.velX += 1;
+        }
+        if (keys["ArrowLeft"]) {
+          if (player.velX > -5) player.velX -= 1;
+        }
+        if (keys[" "]) {
+          if (!player.jumping) {
+            player.velY = -12;
+            player.jumping = true;
+          }
+        }
+
+        player.velY += gravity;
+        player.x += player.velX;
+        player.y += player.velY;
+        player.velX *= friction;
+
+        if (player.x < 0) player.x = 0;
+        if (player.x + player.width > width) player.x = width - player.width;
+        if (player.y + player.height > height) {
+          player.y = height - player.height;
+          player.jumping = false;
+          player.velY = 0;
+        }
+
+        platforms.forEach((p) => {
+          if (
+            player.velY > 0 &&
+            player.x + player.width > p.x &&
+            player.x < p.x + p.width &&
+            player.y + player.height > p.y &&
+            player.y + player.height < p.y + p.height
+          ) {
+            player.jumping = false;
+            player.velY = 0;
+            player.y = p.y - player.height;
+          }
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        drawPlatforms();
+        drawPlayer();
+      }
+
+      function gameLoop() {
+        update();
+        draw();
+        requestAnimationFrame(gameLoop);
+      }
+
+      window.addEventListener("keydown", (e) => {
+        keys[e.key] = true;
+      });
+      window.addEventListener("keyup", (e) => {
+        keys[e.key] = false;
+      });
+
+      gameLoop();
+    })();
+  </script>
 </body>
 </html>
+
 
 
 
